@@ -138,8 +138,8 @@ h1{font-weight:755;letter-spacing:-.061em;font-size:clamp(70px,6.6vw,100px);line
 .filter:first-child[aria-pressed=true]{color:var(--paper);background:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--tone);flex:none}
 
-.profilelist{height:100%;padding:6px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;align-content:center}
-.tile{background:var(--solid);border:1px solid var(--line);padding:10px;display:flex;gap:9px;align-items:center;border-radius:12px;text-align:left;min-width:0;font-size:clamp(12px,1.98cqw,15px);line-height:1.25;font-weight:660}
+.profilelist{height:100%;padding:6px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center}
+.tile{background:var(--solid);border:1px solid var(--line);padding:7px 10px;display:flex;gap:9px;align-items:center;border-radius:12px;text-align:left;min-width:0;font-size:clamp(12px,1.98cqw,15px);line-height:1.25;font-weight:660}
 .tile .ico{width:15px;color:var(--grey);margin-left:auto}
 .tile .disc{--d:34px;flex-shrink:0;box-shadow:none;border:0}
 .tile .disc .brand{width:72%;height:72%}
@@ -172,6 +172,8 @@ h1{font-weight:755;letter-spacing:-.061em;font-size:clamp(70px,6.6vw,100px);line
 .paperfilters button:not([aria-pressed=true]):hover{background:var(--quiet)}
 .paperfilters span{font-size:13px}
 .shelf p{margin:2px 8px 20px;text-wrap:pretty}
+.msu-thesis{width:fit-content;max-width:100%;margin-top:8px;color:var(--accent);line-height:1.45}
+.msu-thesis .ico{flex:none}
 .search{border-radius:12px;border:1px solid var(--line);padding:9px 14px;gap:10px;background:var(--solid)}
 .search:focus-within{border-color:var(--accent)}
 .search input{width:100%;min-width:0;font-weight:500;font-size:15px;background:transparent;color:var(--ink);border:0;outline:none}
@@ -211,6 +213,8 @@ dialog[open]{animation:appear .19s ease-out}
 .cat{color:var(--grey);gap:6px;font-size:13px;font-weight:610;line-height:1.2}
 .btnrow{flex-wrap:wrap;gap:20px;margin-top:28px}
 .btnrow .button{min-height:47px;padding:11px 19px}
+.directories{display:flex;flex-wrap:wrap;gap:4px 24px;border-top:1px solid var(--line);margin-top:21px;padding-top:13px}
+.directories .out{min-height:40px}
 #exp{border-radius:17px;background:var(--paper);border:1px solid var(--line);padding:18px;margin-top:19px}
 #exp>svg{width:100%;display:block}
 #exp svg path{stroke:var(--grey);stroke-width:2.4}
@@ -638,7 +642,9 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
    <div class="library">
      <div class="shelf">
        <div class="paperfilters" role="group" id="papertabs" aria-label="Publication type" data-label-ru="Тип работы"></div>
-       <p data-ru="Мои первые работы выросли из исследований в МГУ. Спустя десять лет я вернулся к этой теме с ИИ и Lean 4. Работы 2026 года — препринты AI Track.">I started this research at Moscow State University. Ten years later, I returned to it with AI and Lean 4. The 2026 papers are alphaXiv AI Track preprints.</p>
+       <p><span data-ru="В МГУ я моделировал эволюцию общества на групповых решётках. Спустя десять лет вернулся к этой теме с ИИ и Lean 4. Работы 2026 года — препринты alphaXiv AI Track.">At Moscow State University I used group lattices to model how societies evolve. A decade later I returned to this work with AI and Lean 4. The 2026 papers are alphaXiv AI Track preprints.</span>
+         <a class="out msu-thesis" href="https://vm.cs.msu.ru/study/bachelor/diploma?page=2#:~:text=%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D1%80%D0%B8%D0%BA%20%D0%90%D0%BD%D1%82%D0%BE%D0%BD%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87" target="_blank" rel="noopener noreferrer"><span data-ru="Дипломная работа в архиве МГУ, 2015">2015 thesis in the MSU archive</span><i data-i="upRight"></i></a>
+       </p>
        <label class="search"><i data-i="search"></i><input id="search" type="search" placeholder="Search publications" aria-label="Search publications" autocomplete="off"></label>
      </div>
      <div class="pubarea">
@@ -683,13 +689,17 @@ const social = [
   P('cw','dev','Codewars','https://www.codewars.com/users/astandrik','#b1361e',[252,48],[117,36],48,
     'Короткие алгоритмические задачи. В профиле собраны мои решения и прогресс по языкам программирования.',
     'Small algorithmic challenges, with my progress across programming languages.'),
-  P('claw','dev','ClawHub','https://clawhub.ai/astandrik','#f15d4d',[56,206],[30,209],49,
+  P('claw','dev','ClawHub','https://clawhub.ai/astandrik','#f15d4d',[48,190],[30,209],49,
     'Здесь опубликован Local YDB Toolkit. С ним агент может поднять локальную базу в Docker и проверить её состояние.',
     'Home to Local YDB Toolkit, a skill for starting a local database in Docker and checking its status.',
     [['Local YDB Toolkit','https://clawhub.ai/astandrik/skills/local-ydb']]),
-  P('cr','dev','CodersRank','https://profile.codersrank.io/user/astandrik/','#436e7c',[96,330],[50,301],50,
+  P('cr','dev','CodersRank','https://profile.codersrank.io/user/astandrik/','#436e7c',[79,367],[50,301],50,
     'История моей работы с открытым кодом в разрезе языков и технологий.',
     'A view of my open-source activity by language and technology.'),
+  P('glama','dev','Glama','https://glama.ai/mcp/servers?query=author%3Aastandrik','#14625b',[128,253],[99,220],47,
+    'Два моих MCP-сервера. Local YDB помогает работать с базой в Docker, а Codex Pets ищет анимированных питомцев в галерее.',
+    'My two MCP servers. Local YDB helps manage a database in Docker. Codex Pets searches a gallery of animated companions.',
+    [['Local YDB MCP','https://glama.ai/mcp/servers/astandrik/local-ydb-toolkit'],['Codex Pets','https://glama.ai/mcp/servers/astandrik/codex-pets']]),
   P('li','people','LinkedIn','https://www.linkedin.com/in/astandrik/','#0a66c2',[233,369],[133,335],64,
     'О моей работе в Яндексе, проектах вокруг YDB и возвращении к математике спустя десять лет.',
     'My work at Yandex, projects built around YDB and a return to mathematics a decade later.'),
@@ -713,7 +723,7 @@ const social = [
   P('scholar','science','Google Scholar','https://scholar.google.com/citations?user=FwpdIngAAAAJ','#387bee',[676,109],[325,111],56,
     'Публикации по годам и работы других авторов, которые на них ссылаются.',
     'A chronological view of my research and the papers that cite it.'),
-  P('scopus','science','Scopus','https://www.scopus.com/authid/detail.uri?authorId=57212894432','#e97113',[692,249],[335,220],49,
+  P('scopus','science','Scopus','https://www.scopus.com/authid/detail.uri?authorId=57212894432','#e97113',[692,239],[334,202],49,
     'Авторская карточка в Scopus. В ней есть совместная статья 2016 года о моделировании экономических и социальных институтов.',
     'My Scopus author record includes our 2016 paper on modelling economic and social institutions.',
     [['Economics & Sociology','https://doi.org/10.14254/2071-789X.2016/9-2/9']]),
@@ -728,7 +738,11 @@ const social = [
     'My early papers, abstracts and conference talks at Moscow State University, where I studied mathematical models of social processes.'),
   P('baz','science','BazHum','https://bazhum.muzhp.pl/authors/73261','#9d5432',[434,454],[212,391],43,
     'Библиографическая запись статьи в Economics & Sociology в польской базе гуманитарных и социальных наук.',
-    'An entry for our Economics & Sociology paper in the Polish humanities and social sciences database.')
+    'An entry for our Economics & Sociology paper in the Polish humanities and social sciences database.'),
+  P('scispace','science','SciSpace','https://scispace.com/authors/anton-standrik-109coifzsl','#6446ce',[598,260],[306,276],46,
+    'Карточка автора с нашей статьёй 2016 года о моделировании эволюции общества. Мы написали её вместе с Вячеславом Шведовским и Юрием Биланом.',
+    'My author page lists the 2016 paper on modelling social evolution that I co-authored with Vyacheslav Shvedovsky and Yuriy Bilan.',
+    [['Economics & Sociology','https://doi.org/10.14254/2071-789X.2016/9-2/9']])
 ];
 const profile = Object.fromEntries(social.map(p=>[p.id,p]));
 const links = [
@@ -737,7 +751,8 @@ const links = [
  ['me','alpha',-18],['me','orcid',6],['me','sem',10],['alpha','lts',-12],
  ['orcid','scholar',-11],['orcid','scopus',18],['sem','oa',18],['sem','msu',-14],['sem','baz',21],
  ['gh','alpha',-13,true],['alpha','orcid',10,true],['orcid','sem',12,true],
- ['scopus','oa',-14,true],['cr','li',12,true],['gh','li',35,true]
+ ['scopus','oa',-14,true],['cr','li',12,true],['gh','li',35,true],
+ ['gh','glama',-8],['orcid','scispace',10],['glama','claw',10,true],['scispace','sem',5,true]
 ];
 const groupLabel={all:['Все','All'],dev:['Разработка','Engineering'],science:['Наука','Research'],people:['Карьера и блог','Career & writing']};
 const projects=[
@@ -764,7 +779,8 @@ const projects=[
    intro:['Запуск и диагностика локальной YDB из среды разработки.','Start and diagnose a local YDB deployment from a development environment.'],
    note:['Навык для Codex и MCP-сервер помогают запускать локальные базы в Docker, проверять их состояние и работать с данными.',
          'A Codex skill and MCP server for running YDB in Docker, checking its health and working with local data.'],
-   extra:[['Сайт проекта','Project site'],'https://local-ydb-toolkit.ydb-qdrant.tech/']},
+   extra:[['Сайт проекта','Project site'],'https://local-ydb-toolkit.ydb-qdrant.tech/'],
+   directories:[['Awesome MCP Servers','https://github.com/punkpeye/awesome-mcp-servers#databases:~:text=astandrik%2Flocal-ydb-toolkit'],['Gemini CLI','https://geminicli.com/extensions/?name=astandriklocal-ydb-toolkit']]},
   {id:'bench',title:['Бенчмарки Lean','Lean benchmarks'],kind:'Lean 4 · Python',url:projectsRoot+'lean-certificate-benchmarks',visual:'chart',
    intro:['Меняется ли время проверки, если собрать одни и те же доказательства в меньшее число модулей?','Does grouping the same proofs into fewer modules change checking time?'],
    note:['Вместе с ИИ я сравнил два набора доказательств в 48 полных сборках. Для первого измерения показали ускорение. Для второго разброс оказался слишком большим, чтобы уверенно судить о результате.',
@@ -971,6 +987,8 @@ function brand(id){
  if(id==='msu')inner='<path d="M12 0l1.1 5.2H14V8h1.3v3h1.2v7H18v-6h2v2h2.5v6H24v2H0v-2h1.5v-6H4v-2h2v6h1.5v-7h1.2V8H10V5.2h.9z"/><path d="M10 13v5m4-5v5M12 8v3" stroke="#fff" stroke-width="1.2"/>';
  if(id==='claw')inner='<path d="M11 5 9.5 1 8 1.4 9.5 5C6 5.7 4.5 8 4 11 1 10 .7 8 .7 8c-1 6 1.3 8.5 4.7 7.4l1.4 4.7H10l.2 2h3.6l.2-2h3.2l1.4-4.7C22 16.5 24.3 14 23.3 8c0 0-.4 2-3.3 3-.5-3-2-5.3-5.5-6L16 1.4 14.5 1 13 5z"/><g fill="#fff"><circle cx="8" cy="11" r="1.6"/><circle cx="16" cy="11" r="1.6"/></g>';
  if(id==='lts')inner='<g stroke="currentColor" stroke-width="1.9" fill="none"><circle cx="12" cy="12" r="9.7"/><path d="M7 7h10v10H7zM12 2v20M2 12h20" stroke-width="1.2"/></g><circle cx="12" cy="12" r="3"/>';
+ if(id==='glama')inner='<path d="M12 1.2 23 7.1 12 13 1 7.1Z"/><path d="m1 12 3-1.6 8 4.3 8-4.3 3 1.6-11 6Z" opacity=".78"/><path d="m1 17 3-1.6 8 4.3 8-4.3 3 1.6-11 6Z" opacity=".55"/>';
+ if(id==='scispace')inner='<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="8"/><path d="m16.5 16.5 5 5M7 8.5h7m-7 4h4"/></g>';
  return '<svg class="brand" viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>';
 }
 
@@ -1098,9 +1116,14 @@ function drawNodes(){
  layout=phone;
  const coords={me:center};
  const isAll=category==='all',nodes=social.filter(p=>isAll||category===p.group);
+ // Landscape phones reserve the right side of the dialog for the map controls.
+ const compactPoints=widePhone&&isAll&&w<470?{
+  npm:[100,57],gh:[207,153],claw:[48,166],glama:[136,271],cr:[78,371],
+  orcid:[483,153],scholar:[664,74],scopus:[694,202],scispace:[590,249],sem:[482,350]
+ }:{};
  const positions={
-  dev:phone?[[183,63],[53,161],[318,161],[67,356],[290,356]]:[[367,79],[154,156],[600,156],[170,380],[564,380]],
-  science:phone?[[61,119],[181,40],[300,109],[324,219],[307,343],[181,416],[66,344],[50,226],[183,124]]:[[230,86],[405,48],[561,105],[656,239],[600,370],[435,446],[261,424],[108,326],[89,172]],
+  dev:phone?[[183,57],[53,139],[316,139],[58,320],[186,414],[311,320]]:[[370,67],[135,154],[615,154],[147,360],[375,444],[603,360]],
+  science:phone?[[62,109],[182,36],[298,103],[321,202],[316,322],[188,422],[63,338],[50,218],[181,126],[190,323]]:[[251,71],[427,47],[578,89],[669,206],[648,338],[486,440],[312,447],[143,374],[85,235],[121,112]],
   people:phone?[[186,84],[79,337],[286,337]]:[[370,86],[177,364],[565,364]]
  };
  const pos=(p,i)=>isAll?(phone?p.phone:p.point):positions[category][i];
@@ -1108,7 +1131,7 @@ function drawNodes(){
  const size=(n)=>phone?Math.min(n.size/1.38,50):n.size;
  place(me,toPct(center[0],width),toPct(center[1],height));
  $('#mapnodes').innerHTML=nodes.map((p,i)=>{
-   let [x,y]=pos(p,i);
+   let [x,y]=compactPoints[p.id]||pos(p,i);
    if(widePhone){
     if(isAll&&p.id==='li')y-=24;
     if(isAll&&p.id==='oa')x+=14;
@@ -1343,7 +1366,8 @@ function showExperiment(active=false){
 gallery.addEventListener('click',e=>{
  const tile=e.target.closest('[data-project]');if(!tile)return;
  const p=projects.find(x=>x.id===tile.dataset.project);
- showDetail('<div class="inside"><div class="cat">'+p.kind+'</div><h2 id="detailtitle">'+safe(val(p.title))+'</h2><p>'+safe(val(p.note))+'</p>'+(p.id==='edge'?experiment():'')+'<div class="btnrow">'+anchor('GitHub',p.url,'button primary',brand('gh'))+(p.extra?anchor(...p.extra):'')+'</div></div>');
+ const directories=p.directories?'<div class="directories" role="group" aria-label="'+tr('Каталоги проекта','Project directories')+'">'+p.directories.map(item=>anchor(...item)).join('')+'</div>':'';
+ showDetail('<div class="inside"><div class="cat">'+p.kind+'</div><h2 id="detailtitle">'+safe(val(p.title))+'</h2><p>'+safe(val(p.note))+'</p>'+(p.id==='edge'?experiment():'')+'<div class="btnrow">'+anchor('GitHub',p.url,'button primary',brand('gh'))+(p.extra?anchor(...p.extra):'')+'</div>'+directories+'</div>');
  if(p.id==='edge'){showExperiment();$('#toggleEdge').onclick=()=>showExperiment(!$('#exp').classList.contains('linked'))}
 });
 const scope={all:['Все работы','All publications'],pre:['Препринты','Preprints'],early:['Статьи и доклады','Papers and talks']};
