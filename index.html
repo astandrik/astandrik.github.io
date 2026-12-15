@@ -223,9 +223,24 @@ dialog[open]{animation:appear .19s ease-out}
 .graphFoot .more{font-size:13px;padding:9px 12px;background:var(--solid)}
 .reading{flex:1;min-width:162px;font-size:13px;font-weight:590;color:var(--text)}
 #focusmap{background:var(--paper);border-radius:25px;width:min(1100px,95vw,max(64vw,111vh));max-height:95dvh;padding:25px}
-#focusmap .atlas{width:min(100%,max(530px,104vh));margin:auto}
+#focusmap .atlas{width:min(100%,max(522px,calc(130dvh - 278px)));margin:auto}
 #focusmap .maparea{margin:12px 0}
 #focusmap .mhead{padding:0}
+#mapview:has(.network:not([hidden])){touch-action:pan-y}
+#mapview.zoomed:has(.network:not([hidden])){overflow:clip;touch-action:none;cursor:grab}
+#mapview.zoomed .network{transform-origin:0 0}
+#mapview.panning,#mapview.panning button{cursor:grabbing}
+#network{-webkit-user-select:none;user-select:none}
+#network img{-webkit-user-drag:none}
+.mapzoom{display:flex;align-items:center;justify-content:center;margin:12px auto 0;gap:3px}
+.mapzoom button{display:grid;place-items:center;width:44px;min-height:44px;border-radius:13px;background:var(--solid);border:1px solid var(--line);font-size:14px}
+.mapzoom button:disabled{opacity:.48;cursor:default}
+.mapzoom button:not(:disabled):hover{color:var(--accent);border-color:var(--accent)}
+#zoomreset{width:80px;font-variant-numeric:tabular-nums}
+#profiles:focus{outline:none}
+@media(min-width:865px){
+ #profiles{scroll-margin-top:clamp(24px,2vw,32px)}
+}
 @media(min-width:971px){
  .hero{padding-block:clamp(24px,2vw,32px) clamp(32px,2.85vw,44px)}
  .hero .maparea{aspect-ratio:750/476}
@@ -327,19 +342,27 @@ dialog[open]{animation:appear .19s ease-out}
 
 @media(max-width:615px){
  :root{--span:90%}
- .hero{padding:36px 0 35px}
+ .hero{padding:25px 0 27px}
  .lead{font-size:14px}
  .head{height:65px}
  .word{font-size:20px;gap:8px}
  .word svg{width:28px;height:28px}
  .utils{gap:6px}
- h1{font-size:clamp(51px,12.6vw,68px);line-height:1.03;letter-spacing:-.062em;margin:17px 0}
+ h1{font-size:clamp(51px,12.6vw,68px);line-height:1.03;letter-spacing:-.062em;margin:13px 0 14px}
  h1 br{display:initial}h1 span+br+span:before{content:""}
  .intro{max-width:510px;font-size:16px;line-height:1.58}
- .ctas{gap:10px;margin-top:23px}
+ .ctas{gap:10px;margin-top:17px}
  .ctas .button,.channels .button{padding:11px 15px;font-size:14px;min-height:47px;border-radius:13px}
- .atlas{margin-top:35px}
- .atlas:not(#focusmap .atlas){padding-top:24px;border-top:1px solid var(--line);border-radius:0}
+ .hero .atlas{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);border-radius:0}
+ .atlas .filters{gap:4px;justify-content:space-between;margin:8px 0 0}
+ .atlas .filter{font-size:12px;letter-spacing:-.02em;padding:5px 6px;gap:4px;justify-content:center}
+ .atlas .filter,.atlas .mtools button,.paperfilters button,.theme,.menu,.lang{min-width:44px;min-height:44px}
+ .atlas .mtools button{font-size:13px}
+ .atlas .maparea{margin-bottom:0}
+ .atlas .maparea:has(.profilelist:not([hidden])),.atlas .profilelist:not([hidden]){aspect-ratio:auto;height:auto;min-height:0}
+ .atlas .network{--label:clamp(12px,3cqw,12.7px)}
+ .atlas .node[data-profile="sem"] .node-name{margin-left:-6px}
+ .atlas .tile{font-size:13px}
  .stitle{align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:22px}
  .stitle h2,.contact h2{font-size:30px}
  .out{font-size:13px;gap:4px}
@@ -370,40 +393,57 @@ dialog[open]{animation:appear .19s ease-out}
  .p-head img,.bigicon{height:50px;width:50px}
  .btnrow{gap:16px;margin-top:23px}
  .btnrow .out{min-height:42px;font-size:14px}
- .close{top:10px;right:10px;width:37px;height:37px}
+ .close{top:8px;right:8px;width:44px;height:44px}
  #exp{padding:12px}
  .inside p{font-size:15px}
- #focusmap{width:100%;max-height:100dvh;border-radius:0;padding:20px 5%;min-height:100dvh}
- #focusmap[open]{display:grid;align-items:center}
+ #focusmap{--pt:max(10px,env(safe-area-inset-top));--pb:max(10px,env(safe-area-inset-bottom));--bars:162px;width:100%;max-height:100dvh;border-radius:0;padding:var(--pt) 5% var(--pb);height:100dvh}
+ #focusmap[open]{display:flex;flex-direction:column}
+ #focusmap .atlas{flex:none}
+ #focusmap .maparea{margin:10px 0 0}
+ #focusmap .maparea:not(:has(.network[hidden])){width:100%;max-height:max(335px,calc(100dvh - var(--bars) - var(--pt) - var(--pb)))}
 }
 @media(max-width:395px){
- .maparea:has(.profilelist:not([hidden])){aspect-ratio:auto;min-height:444px}
- .profilelist:not([hidden]){height:auto;min-height:444px}
  .stitle h2{font-size:27px}
  .ctas .button,.channels .button{font-size:13px;gap:7px;padding:10px 12px}
- .filters{gap:3px 0}
- .filter{padding:6px}
  .paperfilters button{font-size:12px;padding:9px 7px}
  .graphFoot .more{width:100%}
+}
+@media(max-width:568px) and (orientation:portrait){
+ /* Keep the toolbar in place when a fullscreen list has only a few profiles. */
+ #focusmap .atlas:has(.profilelist:not([hidden])){min-height:min(100%,calc(90vw * 494 / 370 + var(--bars)))}
+}
+@media(max-width:374px){
+ .atlas .filters{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+ #focusmap{--bars:209px}
 }
 @media(max-width:358px){
  .ctas .secondary .ico,.channels .secondary .ico{display:none}
  .mhead h2>.ico{display:none}
  .mhead .mtools{gap:4px}
  .paperfilters span{display:none}
- .filters{display:grid;grid-template-columns:1fr 1fr;gap:4px}
- .filter{justify-content:center;font-size:12px}
- .lang{min-width:41px}
- .theme,.menu{width:32px}
- .utils{gap:5px}
+ .utils{gap:2px}
+ .utils .divide{display:none}
  .lead{font-size:13px}
  .stitle h2{font-size:26px}
  h1{font-size:50px}
  .intro{font-size:15px}
 }
-@media(max-height:560px) and (min-width:616px){
- #focusmap{padding:12px 20px}
- #focusmap .atlas{width:min(100%,520px)}
+@media(orientation:landscape) and (min-width:545px) and (max-height:640px){
+ #focusmap[open]{width:100%;height:100dvh;max-height:100dvh;display:flex;border-radius:0;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+ #focusmap .atlas{width:min(100%,calc(149dvh + 141px));height:100%;display:grid;grid-template-columns:minmax(0,1fr) 174px;grid-template-rows:auto minmax(184px,1fr) auto;column-gap:12px}
+ #focusmap .mhead{grid-area:1/2;flex-direction:column;gap:6px}
+ #focusmap .mhead h2{font-size:14px}
+ #focusmap .mtools button{min-width:44px;min-height:44px}
+ #focusmap .filters{grid-area:2/2;margin:auto;display:flex;flex-flow:column;align-items:stretch;gap:2px}
+ #focusmap .filter{font-size:13px;min-height:44px;justify-content:center}
+ #focusmap .mapzoom{grid-area:3/2;margin:0 auto}
+ #focusmap .maparea{grid-area:1/1/4/2;align-self:stretch;container-type:inline-size;aspect-ratio:auto;margin:0}
+ #focusmap .maparea:not(:has(.network[hidden])){max-height:none}
+ #focusmap .maparea:has(.profilelist:not([hidden])){overflow:auto}
+ #focusmap .profilelist{height:auto;align-content:start}
+ #focusmap .network{--label:12px}
+ #focusmap .node-name{margin:0;top:calc(50% + var(--d)/2 + 3px)}
+ #focusmap .me{width:16%}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -540,7 +580,7 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
  </div>
 </header>
 <main>
- <section id="profiles" class="wrap hero" aria-labelledby="name">
+ <section class="wrap hero" aria-labelledby="name">
    <div class="bio">
      <div class="lead"><span class="yandex" aria-hidden="true">Я</span><span data-ru="Ведущий разработчик в Яндексе">Lead Software Engineer at Yandex</span></div>
      <h1 id="name"><span data-ru="Антон">Anton</span><br><span data-ru="Стандрик">Standrik</span><span class="point">.</span></h1>
@@ -552,14 +592,14 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
      <noscript><p class="fallback"><a href="https://www.alphaxiv.org/@anton-standrik">alphaXiv</a> <a href="https://www.linkedin.com/in/astandrik/">LinkedIn</a> <a href="https://habr.com/ru/users/astandrik/">Habr</a> <a href="https://orcid.org/0009-0004-3091-4951">ORCID</a></p></noscript>
    </div>
    <div id="atlas" class="atlas" role="group" aria-labelledby="maptitle">
-     <div class="mhead">
+     <div class="mhead" id="profiles" tabindex="-1">
        <h2 id="maptitle"><i data-i="map"></i><span data-ru="Карта профилей">Profile map</span><span class="num" id="count"></span></h2>
        <div class="mtools">
          <button type="button" id="mode"><i data-i="list"></i><span data-ru="Список">List</span></button>
          <button type="button" id="wide"><i data-i="expand"></i></button>
        </div>
      </div>
-     <div class="maparea">
+     <div class="maparea" id="mapview">
        <div id="network" class="network">
          <svg id="wires" viewBox="0 0 750 540" aria-hidden="true" preserveAspectRatio="none"></svg>
          <button id="me" type="button" class="me">
@@ -572,6 +612,11 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
        <div id="profilelist" class="profilelist" hidden></div>
      </div>
      <div class="filters" id="categories" role="group" aria-label="Fields" data-label-ru="Направления"></div>
+     <div class="mapzoom" id="mapzoom" role="group" aria-label="Map zoom" data-label-ru="Масштаб карты" hidden>
+       <button type="button" id="zoomout" aria-label="Zoom out" data-label-ru="Уменьшить" aria-controls="network"><i data-i="minus"></i></button>
+       <button type="button" id="zoomreset" aria-label="Reset zoom" data-label-ru="Вернуть исходный масштаб" aria-controls="network">100%</button>
+       <button type="button" id="zoomin" aria-label="Zoom in" data-label-ru="Увеличить" aria-controls="network"><i data-i="plus"></i></button>
+     </div>
      <span class="sr" id="mapnote" aria-live="polite"></span>
    </div>
  </section>
@@ -645,27 +690,27 @@ const social = [
   P('cr','dev','CodersRank','https://profile.codersrank.io/user/astandrik/','#436e7c',[96,330],[50,301],50,
     'История моей работы с открытым кодом в разрезе языков и технологий.',
     'A view of my open-source activity by language and technology.'),
-  P('li','people','LinkedIn','https://www.linkedin.com/in/astandrik/','#0a66c2',[233,369],[125,335],64,
+  P('li','people','LinkedIn','https://www.linkedin.com/in/astandrik/','#0a66c2',[233,369],[133,335],64,
     'О моей работе в Яндексе, проектах вокруг YDB и возвращении к математике спустя десять лет.',
     'My work at Yandex, projects built around YDB and a return to mathematics a decade later.'),
   P('habr','people',['Хабр','Habr'],'https://habr.com/ru/users/astandrik/','#4c8297',[148,472],[63,409],54,
     'Пишу о том, как устроены мои проекты. В статье про Codex Pets разбираю поиск по смыслу и хранение векторов в YDB.',
     'I write about how my projects work. My article on Codex Pets covers semantic search and vector storage in YDB.',
     [[['Поиск в Codex Pets','Search in Codex Pets (RU)'],'https://habr.com/ru/articles/1067576/']]),
-  P('career','people',['Хабр Карьера','Habr Career'],'https://career.habr.com/anton-standrik','#35647a',[298,487],[151,445],47,
+  P('career','people',['Хабр Карьера','Habr Career'],'https://career.habr.com/anton-standrik','#35647a',[298,487],[151,438],47,
     'Опыт работы с интерфейсами баз данных и инструментами для разработчиков, стек и профессиональные интересы.',
     'My experience building database interfaces and developer tools, including the stack I work with.'),
-  P('alpha','science','alphaXiv','https://www.alphaxiv.org/@anton-standrik','#ed4037',[390,81],[193,79],62,
+  P('alpha','science','alphaXiv','https://www.alphaxiv.org/@anton-standrik','#ed4037',[390,81],[186,81],62,
     'Мои препринты в AI Track. Среди тем — связность графов, теория чисел и проверка доказательств в Lean 4.',
     'My AI Track preprints on graph connectivity, number theory and proof checking in Lean 4.',
     [[['Исследование графов','Graph connectivity'],'https://www.alphaxiv.org/abs/2612.edge-sensitivity-lean']]),
-  P('lts','science','Left to Solve','https://lefttosolve.com/a/astandrik','#313342',[529,44],[263,32],46,
+  P('lts','science','Left to Solve','https://lefttosolve.com/a/astandrik','#313342',[529,44],[270,30],46,
     'Вклад в работу над открытыми задачами. Здесь можно посмотреть, какие шаги сведения одной задачи к другой проверены в Lean.',
     'My contributions to open problems. The profile records individual reduction steps checked in Lean.'),
   P('orcid','science','ORCID','https://orcid.org/0009-0004-3091-4951','#88b825',[527,183],[253,165],68,
     'Общая библиография от первых работ в МГУ до новых препринтов. Мой постоянный идентификатор — 0009-0004-3091-4951.',
     'My bibliography, from my first papers at Moscow State University to recent preprints. My persistent identifier is 0009-0004-3091-4951.'),
-  P('scholar','science','Google Scholar','https://scholar.google.com/citations?user=FwpdIngAAAAJ','#387bee',[676,109],[325,100],56,
+  P('scholar','science','Google Scholar','https://scholar.google.com/citations?user=FwpdIngAAAAJ','#387bee',[676,109],[325,111],56,
     'Публикации по годам и работы других авторов, которые на них ссылаются.',
     'A chronological view of my research and the papers that cite it.'),
   P('scopus','science','Scopus','https://www.scopus.com/authid/detail.uri?authorId=57212894432','#e97113',[692,249],[335,220],49,
@@ -678,7 +723,7 @@ const social = [
   P('oa','science','OpenAlex','https://openalex.org/authors/A5004994028','#303342',[665,371],[328,355],47,
     'Библиографическая карточка в открытом индексе. Её можно использовать для поиска работ и соавторов.',
     'A bibliographic record in an open research index. Useful for exploring papers and co-authors.'),
-  P('msu','science',['ИСТИНА МГУ','ISTINA MSU'],'https://istina.msu.ru/workers/21090972/','#2158a0',[573,475],[280,453],50,
+  P('msu','science',['ИСТИНА МГУ','ISTINA MSU'],'https://istina.msu.ru/workers/21090972/','#2158a0',[573,475],[280,438],50,
     'Мои первые статьи, тезисы и доклады на конференциях. В МГУ я занимался математическими моделями социальных процессов.',
     'My early papers, abstracts and conference talks at Moscow State University, where I studied mathematical models of social processes.'),
   P('baz','science','BazHum','https://bazhum.muzhp.pl/authors/73261','#9d5432',[434,454],[212,391],43,
@@ -1016,11 +1061,15 @@ function anchor(label,url,cls='out',prepend=''){
 }
 const atlas=$('#atlas'),network=$('#network'),wires=$('#wires'),me=$('#me'),focusmap=$('#focusmap');
 const homeMap=atlas.parentNode, details=$('#detail'),sheet=$('#sheet');
+const sideways=matchMedia('(orientation:landscape) and (min-width:545px) and (max-height:640px)');
+const landscapeView=()=>focusmap.open&&sideways.matches;
+const portraitGraph=()=>network.clientWidth<512&&!landscapeView();
 let category='all',list=false,layout=null;
 const groupSet=['all','dev','science','people'];
 function localize(key){return val(groupLabel[key])}
 function place(el,x,y){el.style.setProperty('--x',x+'%');el.style.setProperty('--y',y+'%')}
 function renderMap(){
+ resetMapZoom();
  const visible=social.filter(n=>category==='all'||n.group===category);
  $('#count').textContent=visible.length;
  $('#mapnote').textContent=localize(category)+' · '+visible.length;
@@ -1043,7 +1092,7 @@ function renderMap(){
 }
 function drawNodes(){
  const w=network.clientWidth;if(list||!w)return;
- const phone=w<512;
+ const phone=portraitGraph(),widePhone=landscapeView();
  const width=phone?370:750,height=phone?494:540;
  const center=phone?[183,228]:[365,253];
  layout=phone;
@@ -1051,7 +1100,7 @@ function drawNodes(){
  const isAll=category==='all',nodes=social.filter(p=>isAll||category===p.group);
  const positions={
   dev:phone?[[183,63],[53,161],[318,161],[67,356],[290,356]]:[[367,79],[154,156],[600,156],[170,380],[564,380]],
-  science:phone?[[61,119],[181,40],[300,109],[324,219],[307,343],[181,416],[66,344],[50,226],[183,137]]:[[230,86],[405,48],[561,105],[656,239],[600,370],[435,446],[261,424],[108,326],[89,172]],
+  science:phone?[[61,119],[181,40],[300,109],[324,219],[307,343],[181,416],[66,344],[50,226],[183,124]]:[[230,86],[405,48],[561,105],[656,239],[600,370],[435,446],[261,424],[108,326],[89,172]],
   people:phone?[[186,84],[79,337],[286,337]]:[[370,86],[177,364],[565,364]]
  };
  const pos=(p,i)=>isAll?(phone?p.phone:p.point):positions[category][i];
@@ -1059,10 +1108,16 @@ function drawNodes(){
  const size=(n)=>phone?Math.min(n.size/1.38,50):n.size;
  place(me,toPct(center[0],width),toPct(center[1],height));
  $('#mapnodes').innerHTML=nodes.map((p,i)=>{
-   let [x,y]=pos(p,i);coords[p.id]=[x,y];
+   let [x,y]=pos(p,i);
+   if(widePhone){
+    if(isAll&&p.id==='li')y-=24;
+    if(isAll&&p.id==='oa')x+=14;
+    y=6+y*.92;
+   }else if(focusmap.open&&!phone)y*=.975;
+   coords[p.id]=[x,y];
    const d=size(p)*(isAll?1:phone?1.12:1.23);
-   const label=phone&&p.id==='scholar'?'Scholar':val(p.name);
-   return '<button type="button" data-group="'+p.group+'" data-profile="'+p.id+'" class="node '+(p.size>=60?'core':'')+'" style="--brand:'+p.color+';--d:clamp('+(phone?32:39)+'px,'+toPct(d,width)+'cqw,'+(phone?56:94)+'px);--x:'+toPct(x,width)+'%;--y:'+toPct(y,height)+'%" aria-label="'+safe(val(p.name))+'" aria-haspopup="dialog"><span class="disc">'+brand(p.id)+'</span><span class="node-name">'+safe(label)+'</span></button>';
+   const label=(phone||widePhone)&&p.id==='scholar'?'Scholar':val(p.name);
+   return '<button type="button" data-group="'+p.group+'" data-profile="'+p.id+'" class="node '+(p.size>=60?'core':'')+'" style="--brand:'+p.color+';--d:clamp('+(phone||widePhone?32:39)+'px,'+toPct(d,width)+'cqw,'+(phone?56:94)+'px);--x:'+toPct(x,width)+'%;--y:'+toPct(y,height)+'%" aria-label="'+safe(val(p.name))+'" aria-haspopup="dialog"><span class="disc">'+brand(p.id)+'</span><span class="node-name">'+safe(label)+'</span></button>';
  }).join('');
  const edges=isAll ? links : nodes.map((n,i)=>['me',n.id,i%2===0?-16:16]);
  wires.setAttribute('viewBox','0 0 '+width+' '+height);
@@ -1111,14 +1166,26 @@ network.addEventListener('keydown',e=>{
 for(const type of ['pointerover','focusin'])network.addEventListener(type,e=>{const id=activeNode(e);if(id)light(id)});
 for(const type of ['pointerout','focusout'])network.addEventListener(type,e=>{if(activeNode(e)&&!e.target.closest('.node').contains(e.relatedTarget))light(null)});
 const categories=$('#categories');
+const mapview=$('#mapview'),phoneScreen=matchMedia('(max-width:615px)');
+function placeFilters(){
+ if(phoneScreen.matches)mapview.before(categories);
+ else mapview.after(categories);
+}
+placeFilters();
+phoneScreen.addEventListener('change',placeFilters);
 categories.innerHTML=groupSet.map(k=>'<button class="filter" type="button" data-group="'+k+'">'+(k==='all'?'':'<span class="dot"></span>')+'<span></span></button>').join('');
 categories.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;category=b.dataset.group;renderMap()});
 $('#mode').addEventListener('click',()=>{list=!list;renderMap()});
 $('#wide').addEventListener('click',()=>{
  if(focusmap.open){focusmap.close();return}
- focusmap.append(atlas);focusmap.showModal();renderMap();$('#wide').focus({preventScroll:true});
+ homeMap.style.minHeight=homeMap.getBoundingClientRect().height+'px';
+ focusmap.append(atlas);focusmap.showModal();focusmap.scrollTop=0;
+ renderMap();$('#wide').focus({preventScroll:true});
 });
-focusmap.addEventListener('close',()=>{homeMap.append(atlas);renderMap();$('#wide').focus({preventScroll:true})});
+focusmap.addEventListener('close',()=>{
+ homeMap.append(atlas);renderMap();homeMap.style.removeProperty('min-height');
+ $('#wide').focus({preventScroll:true});
+});
 focusmap.addEventListener('click',e=>{if(e.target===focusmap)focusmap.close()});
 const closer=()=>'<button class="close" type="button" aria-label="'+tr('Закрыть','Close')+'" data-close>'+icon('x')+'</button>';
 function showDetail(s){
@@ -1135,7 +1202,116 @@ function profileDetail(id){
 }
 atlas.addEventListener('click',e=>{let btn=e.target.closest('[data-profile]');if(btn)profileDetail(btn.dataset.profile)});
 me.addEventListener('click',()=>showDetail('<div class="inside"><div class="p-head"><img src="'+me.querySelector('img').src+'" alt=""><div><div class="cat">@astandrik</div><h2 id="detailtitle">'+tr('Антон Стандрик','Anton Standrik')+'</h2></div></div><p>'+tr('Я окончил факультет ВМК МГУ по направлению «Прикладная математика и информатика». В Яндексе работаю над веб-интерфейсом YDB, редактором SQL и инструментами для ИИ-агентов.','I studied applied mathematics and computer science at Moscow State University. At Yandex, I work on the YDB web interface, the SQL editor and tools for AI agents.')+'</p><p>'+tr('В 2016 году я изучал математические модели общества. Через десять лет вернулся к графам из студенческой работы и стал проверять доказательства в Lean 4 с помощью ИИ.','In 2016 I was studying mathematical models of society. Ten years later, I revisited the graphs from my student work and started using AI to help check proofs in Lean 4.')+'</p><div class="btnrow">'+anchor('LinkedIn',profile.li.url,'button primary')+anchor('ORCID',profile.orcid.url)+'</div></div>'));
-new ResizeObserver(()=>{if(!list&&network.clientWidth&&layout!==(network.clientWidth<512))drawNodes()}).observe(atlas);
+sideways.addEventListener('change',()=>{if(focusmap.open)renderMap()});
+new ResizeObserver(()=>{if(!list&&network.clientWidth&&layout!==portraitGraph())drawNodes()}).observe(mapview);
+
+// Transform only the graph. Coordinates stay relative to its fixed viewport.
+const zoomBar=$('#mapzoom'),zoomOut=$('#zoomout'),zoomIn=$('#zoomin'),zoomReset=$('#zoomreset');
+const maxZoom=3;
+let scale=1,panX=0,panY=0,gesture=null,mouseId=null,blockTap=false;
+function setMapView(next,x,y){
+ const w=mapview.clientWidth,h=mapview.clientHeight;
+ scale=Math.max(1,Math.min(next,maxZoom));
+ if(scale<1.005)scale=1;
+ panX=Math.max(w*(1-scale),Math.min(x,0));
+ panY=Math.max(h*(1-scale),Math.min(y,0));
+ mapview.classList.toggle('zoomed',scale>1);
+ network.style.transform=scale===1?'':'translate3d('+panX+'px,'+panY+'px,0) scale('+scale+')';
+ zoomBar.hidden=list||(!focusmap.open&&scale===1);
+ zoomOut.disabled=scale===1;zoomIn.disabled=scale===maxZoom;
+ const label=Math.round(scale*100)+'%';
+ if(zoomReset.textContent!==label)zoomReset.textContent=label;
+ zoomReset.setAttribute('aria-label',label+tr(' · Вернуть исходный масштаб',' · Reset zoom'));
+}
+function endPan(){
+ gesture=null;mouseId=null;
+ mapview.classList.remove('panning');
+}
+function resetMapZoom(){
+ endPan();blockTap=false;
+ setMapView(1,0,0);
+}
+function zoomAtCenter(next){
+ next=Math.max(1,Math.min(maxZoom,next));
+ const x=mapview.clientWidth/2,y=mapview.clientHeight/2;
+ setMapView(next,x-(x-panX)*next/scale,y-(y-panY)*next/scale);
+}
+zoomIn.onclick=()=>zoomAtCenter(scale+.5);
+zoomOut.onclick=()=>zoomAtCenter(scale-.5);
+zoomReset.onclick=resetMapZoom;
+function midpoint(a,b){
+ const box=mapview.getBoundingClientRect();
+ const dx=b?b.clientX-a.clientX:0,dy=b?b.clientY-a.clientY:0;
+ return {x:a.clientX+dx/2-box.left,y:a.clientY+dy/2-box.top,span:b?Math.max(1,Math.hypot(dx,dy)):0};
+}
+function beginPan(a,b){
+ gesture={...midpoint(a,b),initialScale:scale,left:panX,top:panY};
+}
+function movePan(a,b){
+ if(!gesture)return;
+ const start=gesture,p=midpoint(a,b);
+ if(!blockTap&&!start.span&&Math.hypot(p.x-start.x,p.y-start.y)<5)return;
+ blockTap=true;
+ mapview.classList.add('panning');
+ // Keep the content under the initial midpoint under the moving fingers.
+ const ratio=start.span?p.span/start.span:1;
+ const next=Math.max(1,Math.min(maxZoom,start.initialScale*ratio));
+ const factor=next/start.initialScale;
+ setMapView(next,p.x-(start.x-start.left)*factor,p.y-(start.y-start.top)*factor);
+}
+const fingers=e=>Array.from(e.touches).filter(t=>mapview.contains(t.target));
+function stopDefault(e){if(e.cancelable)e.preventDefault()}
+mapview.addEventListener('touchstart',e=>{
+ if(list)return;
+ const [a,b]=fingers(e);
+ if(!a)return;
+ blockTap=Boolean(b);
+ if(b)stopDefault(e);
+ if(b||scale>1)beginPan(a,b);
+},{passive:false});
+mapview.addEventListener('touchmove',e=>{
+ if(!gesture||list)return;
+ const [a,b]=fingers(e);
+ if(!a)return;
+ stopDefault(e);
+ movePan(a,b);
+},{passive:false});
+mapview.addEventListener('touchend',e=>{
+ if(!gesture)return;
+ if(blockTap)stopDefault(e);
+ const [a,b]=fingers(e);
+ if(a&&(scale>1||b))beginPan(a,b);
+ else endPan();
+},{passive:false});
+mapview.addEventListener('touchcancel',endPan);
+mapview.addEventListener('pointerdown',e=>{
+ if(list||e.pointerType==='touch'||e.button!==0)return;
+ blockTap=false;
+ if(scale>1){mouseId=e.pointerId;beginPan(e)}
+});
+mapview.addEventListener('pointermove',e=>{
+ if(e.pointerId!==mouseId)return;
+ movePan(e);
+ if(blockTap&&!mapview.hasPointerCapture(mouseId))mapview.setPointerCapture(mouseId);
+});
+for(const name of ['pointerup','pointercancel','lostpointercapture','pointerleave']){
+ mapview.addEventListener(name,e=>{
+  if(e.pointerId===mouseId&&(name!=='pointerleave'||!mapview.hasPointerCapture(mouseId)))endPan();
+ });
+}
+mapview.addEventListener('click',e=>{
+ if(blockTap&&e.detail>0){e.preventDefault();e.stopPropagation()}
+},true);
+network.addEventListener('focusin',e=>{
+ if(scale===1||!e.target.matches(':focus-visible'))return;
+ const node=e.target.getBoundingClientRect(),box=mapview.getBoundingClientRect();
+ if(node.left<box.left||node.right>box.right||node.top<box.top||node.bottom>box.bottom){
+  setMapView(scale,panX+box.left+box.width/2-node.left-node.width/2,panY+box.top+box.height/2-node.top-node.height/2);
+ }
+});
+new ResizeObserver(()=>{
+ if(scale>1||gesture)resetMapZoom();
+}).observe(mapview);
 
 const language=$('#language'),dark=$('#theme'),menu=$('#menu'),nav=$('#nav'),root=document.documentElement;
 const pubHint=$('#pubnote'),morePubs=$('#morepubs'),query=$('#search'),moreProjects=$('#moreprojects');
