@@ -178,12 +178,27 @@ h1{font-weight:755;letter-spacing:-.061em;font-size:clamp(70px,6.6vw,100px);line
 .search:focus-within{border-color:var(--accent)}
 .search input{width:100%;min-width:0;font-weight:500;font-size:15px;background:transparent;color:var(--ink);border:0;outline:none}
 .search input::placeholder{color:var(--grey)}
-.publication{display:grid;grid-template-columns:55px 1fr 24px;align-items:start;gap:16px;padding:22px 0 25px;border-bottom:1px solid var(--line)}
-.publication:first-child{padding-top:6px}
+#downloadBib{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;padding:12px 14px;margin-top:12px;border-radius:12px;color:var(--accent);background:var(--lilac);font-size:14px;font-weight:700;line-height:1.5}
+#downloadBib .ico{width:17px;height:17px;stroke-width:2}
+#downloadBib .download-count{margin-left:auto;font-size:12px;font-weight:600}
+#downloadBib:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.publication-entry{padding:22px 0 15px;border-bottom:1px solid var(--line)}
+.publication-entry:first-child{padding-top:6px}
+.publication{display:grid;grid-template-columns:55px minmax(0,1fr) 24px;align-items:start;gap:16px}
+.paper-tools{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin:6px 0 0 71px;color:var(--text);font-size:13px;line-height:1.4;font-weight:650}
+.paper-tools a,.paper-tools button{display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;min-height:34px;min-width:0;overflow-wrap:anywhere}
+.paper-tools .ico{width:16px;height:16px;stroke-width:1.9}
+.paper-tools .paper-doi{color:var(--accent);font-variant-numeric:tabular-nums}
+.paper-doi span{font-size:10px;letter-spacing:.04em;font-weight:780;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);padding:1px 4px;border-radius:5px}
+.paper-tools a:hover,.paper-tools button:hover,.paper-tools .copied{color:var(--accent)}
+.paper-tools a:hover,.paper-tools button:hover{text-decoration:underline;text-underline-offset:3px}
+.paper-tools .copied .ico{stroke-width:2.5}
+.citation-box textarea{display:block;width:100%;margin-top:16px;background:var(--quiet);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:14px/1.55 ui-monospace,monospace;padding:14px;height:min(38dvh,280px);resize:vertical;overflow-wrap:anywhere}
+.citation-box textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
 .ptitle{font-size:clamp(17px,1.35vw,20px);font-weight:690;letter-spacing:-.021em;line-height:1.38;display:block;overflow-wrap:anywhere;text-wrap:pretty}
 .year{color:var(--grey);font-weight:590;font-size:14px;letter-spacing:.015em;padding-top:3px}
 .meta{color:var(--grey);font-size:13px;font-weight:530;line-height:1.6;margin-top:7px}
-.publication .ico{width:18px;height:18px;justify-self:end;color:var(--grey);margin-top:4px;transition:transform .2s}
+.publication .ico{width:18px;height:18px;justify-self:end;color:var(--grey);margin:4px 2px 0 0;transition:transform .2s}
 .publication:hover,.publication:hover svg{color:var(--accent)}
 #morepubs{margin-top:24px}
 .empty{padding:16px 0;color:var(--grey)}.empty button{margin-top:14px;color:var(--accent)}
@@ -317,7 +332,8 @@ dialog[open]{animation:appear .19s ease-out}
  .paperfilters{flex-direction:row;gap:4px;flex-wrap:wrap;margin:0}
  .paperfilters button{width:auto;font-size:14px;padding:10px 11px;gap:7px}
  .shelf .search input{font-size:16px}
- .publication:first-child{padding-top:18px}
+ #downloadBib{margin-top:0}
+ .publication-entry:first-child{padding-top:18px}
  .stitle{gap:12px;margin-bottom:25px}
 }
 @container (max-width:511.98px){
@@ -383,9 +399,12 @@ dialog[open]{animation:appear .19s ease-out}
  .paperfilters{gap:3px}
  .paperfilters button{font-size:13px;padding:10px 7px;gap:5px}
  .paperfilters span{font-size:12px}
- .publication{grid-template-columns:1fr 23px;gap:7px 14px;position:relative;padding:20px 0}
+ .publication-entry{padding:18px 0 10px}
+ .publication{grid-template-columns:minmax(0,1fr) 23px;gap:7px 14px;position:relative}
+ .paper-tools{margin:4px 0 0;column-gap:16px;font-size:13px}
+ .paper-tools a,.paper-tools button{min-width:44px;min-height:44px}
  .year{grid-column:1;font-size:13px;color:var(--accent)}
- .publication span:nth-child(2){grid-row:2;grid-column:1/-1}
+ .publication>span:nth-child(2){grid-row:2;grid-column:1/-1}
  .publication .ico{grid-row:1;grid-column:2}
  .meta{font-size:13px}
  .contact h2{font-size:38px}
@@ -419,12 +438,18 @@ dialog[open]{animation:appear .19s ease-out}
 @media(max-width:374px){
  .atlas .filters{display:grid;grid-template-columns:1fr 1fr;gap:3px}
  #focusmap{--bars:209px}
+ .paperfilters span{display:none}
+ .paper-tools{column-gap:12px}
 }
 @media(max-width:358px){
  .ctas .secondary .ico,.channels .secondary .ico{display:none}
  .mhead h2>.ico{display:none}
  .mhead .mtools{gap:4px}
- .paperfilters span{display:none}
+ .paperfilters button{padding-inline:5px}
+ .paper-tools{column-gap:10px;font-size:12px}
+ .paper-tools .ico{width:14px;height:14px}
+ .paper-tools a,.paper-tools button{gap:4px}
+ .paper-doi span{border:none;padding:0}
  .utils{gap:2px}
  .utils .divide{display:none}
  .lead{font-size:13px}
@@ -457,7 +482,8 @@ dialog[open]{animation:appear .19s ease-out}
  .hero{display:block}
  .atlas{width:650px;max-width:100%;break-inside:avoid}
  .block{break-before:page}
- .workcard,.publication{break-inside:avoid}
+ .workcard,.publication-entry{break-inside:avoid}
+ .paper-tools button{display:none}
 }
 </style>
 <script>
@@ -645,10 +671,12 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
        <p><span data-ru="В МГУ я моделировал эволюцию общества на групповых решётках. Спустя десять лет вернулся к этой теме с ИИ и Lean 4. Работы 2026 года — препринты alphaXiv AI Track.">At Moscow State University I used group lattices to model how societies evolve. A decade later I returned to this work with AI and Lean 4. The 2026 papers are alphaXiv AI Track preprints.</span>
          <a class="out msu-thesis" href="https://vm.cs.msu.ru/study/bachelor/diploma?page=2#:~:text=%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D1%80%D0%B8%D0%BA%20%D0%90%D0%BD%D1%82%D0%BE%D0%BD%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87" target="_blank" rel="noopener noreferrer"><span data-ru="Дипломная работа в архиве МГУ, 2015">2015 thesis in the MSU archive</span><i data-i="upRight"></i></a>
        </p>
-       <label class="search"><i data-i="search"></i><input id="search" type="search" placeholder="Search publications" aria-label="Search publications" autocomplete="off"></label>
+       <label class="search"><i data-i="search"></i><input id="search" type="search" placeholder="Title, author or DOI" aria-label="Title, author or DOI" autocomplete="off"></label>
+       <a id="downloadBib" download="Anton-Standrik-Publications.bib" hidden><i data-i="download"></i><span data-ru="Скачать BibTeX">Download BibTeX</span><span class="download-count"></span></a>
      </div>
      <div class="pubarea">
        <p class="sr" id="pubnote" aria-live="polite"></p>
+       <p class="sr" id="bibstatus" role="status"></p>
        <div id="pubs"></div>
        <button class="more" type="button" id="morepubs" aria-controls="pubs"></button>
      </div>
@@ -797,7 +825,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/m76g-a550",
+    "code": "https://github.com/astandrik/fast-mincuts",
+    "bibtex": "@misc{Standrik2026Mincuts,\n  author    = {Standrik, Anton},\n  title     = {Constant-time sensitivity queries for single-source mincuts in linear space},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 1},\n  doi       = {10.83249/m76g-a550},\n  url       = {https://www.alphaxiv.org/abs/2612.single-source-mincut-sensitivity-queries}\n}"
   },
   {
     "year": 2026,
@@ -807,7 +838,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/b5vm-kk97",
+    "code": "https://github.com/astandrik/fast-mincuts",
+    "bibtex": "@misc{Standrik2026Forests,\n  author    = {Standrik, Anton},\n  title     = {How many forests preserve reachability in a {DAG}?},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 1},\n  doi       = {10.83249/b5vm-kk97},\n  url       = {https://www.alphaxiv.org/abs/2612.forests-dag-reachability}\n}"
   },
   {
     "year": 2026,
@@ -817,7 +851,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/kqrv-m232",
+    "code": "https://github.com/astandrik/edge-sensitivity-lean",
+    "bibtex": "@misc{Standrik2026OneCut,\n  author    = {Standrik, Anton},\n  title     = {{When Does One Edge Improve Connectivity? Exactly {$n - 4$} Auxiliary Bits for One Missing Cut Family}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 2},\n  doi       = {10.83249/kqrv-m232},\n  url       = {https://www.alphaxiv.org/abs/2612.edge-sensitivity-lean}\n}"
   },
   {
     "year": 2026,
@@ -827,7 +864,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/97w7-ma06",
+    "code": "https://github.com/astandrik/permutation-closure-lean/tree/168873b1aabc4cf5eb61a4be6cdea61fc5e929c1/benchmarks",
+    "bibtex": "@misc{Standrik2026PermutationClosure,\n  author    = {Standrik, Anton},\n  title     = {{Same Graph, Different Costs. Computing permutation closure graphs in Python from a Lean specification}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 1},\n  doi       = {10.83249/97w7-ma06},\n  url       = {https://www.alphaxiv.org/abs/2612.permutation-closure-graph-benchmark}\n}"
   },
   {
     "year": 2026,
@@ -837,7 +877,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/dkjj-rn82",
+    "code": "https://github.com/astandrik/lean-certificate-benchmarks/tree/3670cd59c1f57c4e0bfc9692b797f1b8c5f2606b/full-builds",
+    "bibtex": "@misc{Standrik2026LeanCertificates,\n  author    = {Standrik, Anton},\n  title     = {{Module grouping in two Lean 4 search certificates}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 1},\n  doi       = {10.83249/dkjj-rn82},\n  url       = {https://www.alphaxiv.org/abs/2612.lean-search-certificate-module-grouping}\n}"
   },
   {
     "year": 2026,
@@ -847,7 +890,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/7p4k-9p26",
+    "code": "https://github.com/astandrik/eden-fpp-lean/releases/tag/eden-kernel-v3",
+    "bibtex": "@misc{Standrik2026FirstPassage,\n  author    = {Standrik, Anton},\n  title     = {{Improved Certified Bounds for the Axial Time Constant in Exponential First-Passage Percolation}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 3},\n  doi       = {10.83249/7p4k-9p26},\n  url       = {https://www.alphaxiv.org/abs/2612.eden-fpp-lean}\n}"
   },
   {
     "year": 2026,
@@ -857,7 +903,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/m119-6d24",
+    "code": "https://github.com/astandrik/a351871-five-lengths-lean",
+    "bibtex": "@misc{Standrik2026FiveGCDLengths,\n  author    = {Standrik, Anton},\n  title     = {{When Do Five Unit-GCD Run Lengths Occur on a Fixed Ray in the A351871 Recurrence?}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 1},\n  doi       = {10.83249/m119-6d24},\n  url       = {https://www.alphaxiv.org/abs/2612.a351871-five-lengths-lean}\n}"
   },
   {
     "year": 2026,
@@ -867,7 +916,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/b6yb-7483",
+    "code": "https://github.com/astandrik/a351871-gaps-lean",
+    "bibtex": "@misc{Standrik2026ConsecutiveGCDs,\n  author    = {Standrik, Anton},\n  title     = {{Two Consecutive Runs of Unit GCDs in the A351871 Recurrence}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 1},\n  doi       = {10.83249/b6yb-7483},\n  url       = {https://www.alphaxiv.org/abs/2612.a351871-gaps-lean}\n}"
   },
   {
     "year": 2026,
@@ -877,7 +929,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/21fm-e586",
+    "code": "https://github.com/astandrik/lea-coulson-window-lean",
+    "bibtex": "@misc{Standrik2026LeaCoulson,\n  author    = {Standrik, Anton},\n  title     = {{Minimax Approximation of the Lea–Coulson Terminal Window. A Lean 4 proof for a finite Luria–Delbrück model}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 1},\n  doi       = {10.83249/21fm-e586},\n  url       = {https://www.alphaxiv.org/abs/2612.lea-coulson-window-lean}\n}"
   },
   {
     "year": 2026,
@@ -887,7 +942,10 @@ const papers = [
     "authors": [
       "Anton Standrik",
       "Anton Standrik"
-    ]
+    ],
+    "doi": "10.83249/rfs5-y154",
+    "code": "https://github.com/astandrik/squarefree-abundancy-lean",
+    "bibtex": "@misc{Standrik2026SquarefreeAbundancy,\n  author    = {Standrik, Anton},\n  title     = {{Inverting the Abundancy Index on Squarefree Integers. Verified recovery, enumeration and counting in Lean 4}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 1},\n  doi       = {10.83249/rfs5-y154},\n  url       = {https://www.alphaxiv.org/abs/2612.squarefree-abundancy-inversion}\n}"
   },
   {
     "year": 2017,
@@ -897,7 +955,8 @@ const papers = [
     "authors": [
       "В. А. Шведовский, А. С. Стандрик",
       "V. Shvedovsky, A. Standrik"
-    ]
+    ],
+    "bibtex": "@inproceedings{StandrikRoadmap2017,\n  author={Шведовский, В. А. and Стандрик, А. С.},\n  title={Опыт построения основы для планшета «дорожных карт» — инструмента экспертного прогнозирования},\n  booktitle={Материалы VII международной социологической Грушинской конференции «Навстречу будущему. Прогнозирование в социологических исследованиях»},\n  year={2017},\n  pages={1527--1533},\n  url={https://scholar.google.com/citations?view_op=view_citation&user=FwpdIngAAAAJ&citation_for_view=FwpdIngAAAAJ:d1gkVwhDpl0C}\n}"
   },
   {
     "year": 2017,
@@ -907,7 +966,8 @@ const papers = [
     "authors": [
       "В. А. Шведовский, А. С. Стандрик",
       "V. Shvedovsky, A. Standrik"
-    ]
+    ],
+    "bibtex": "@incollection{istina51432113,\n  author={Шведовский, В. А. and Стандрик, А. С.},\n  title={Диахронный подход к построению индекса культурной идентичности Востока и Запада},\n  booktitle={Методы и процедуры социологических исследований: традиции и инновации},\n  year={2017},\n  publisher={НИУ ВШЭ},\n  address={Москва},\n  pages={160--166},\n  url={https://istina.msu.ru/publications/article/51432113/}\n}"
   },
   {
     "year": 2017,
@@ -917,7 +977,8 @@ const papers = [
     "authors": [
       "В. А. Шведовский, А. С. Стандрик",
       "V. Shvedovsky, A. Standrik"
-    ]
+    ],
+    "bibtex": "@incollection{istina89988908,\n  author={Шведовский, В. А. and Стандрик, А. С.},\n  title={Прогноз балансов социальной справедливости и экономической эффективности (сетка экспертных сценариев)},\n  booktitle={Математическое моделирование социальных процессов},\n  year={2017},\n  volume={19},\n  publisher={ИПМ им. М. В. Келдыша РАН},\n  address={Москва},\n  pages={131--138},\n  url={https://istina.msu.ru/publications/article/89988908/}\n}"
   },
   {
     "year": 2016,
@@ -927,7 +988,9 @@ const papers = [
     "authors": [
       "V. Shvedovsky, A. Standrik, Y. Bilan",
       "V. Shvedovsky, A. Standrik, Y. Bilan"
-    ]
+    ],
+    "doi": "10.14254/2071-789X.2016/9-2/9",
+    "bibtex": "@article{ShvedovskyStandrikBilan2016,\n  author = {Shvedovsky, Vyacheslav and Standrik, Anton and Bilan, Yuriy},\n  title = {Economic and Social Institutions: Modelling the Evolution Paths for the Archaic Society},\n  journal = {Economics \\& Sociology},\n  year = {2016},\n  volume = {9},\n  number = {2},\n  pages = {137--147},\n  doi = {10.14254/2071-789X.2016/9-2/9},\n  url = {https://doi.org/10.14254/2071-789X.2016/9-2/9}\n}"
   },
   {
     "year": 2016,
@@ -937,7 +1000,8 @@ const papers = [
     "authors": [
       "В. А. Шведовский, А. С. Стандрик",
       "V. Shvedovsky, A. Standrik"
-    ]
+    ],
+    "bibtex": "@inproceedings{istina30209617,\n  author={Шведовский, В. А. and Стандрик, А. С.},\n  title={Теоретико-групповое моделирование эволюции социума и его культурного кода},\n  booktitle={Труды Международной конференции имени А. Ф. Терпугова «Информационные технологии и математическое моделирование» (ИТММ-2016)},\n  year={2016},\n  volume={2},\n  publisher={Издательство Томского государственного университета},\n  address={Томск},\n  pages={220--224},\n  note={Тезисы доклада},\n  url={https://istina.msu.ru/publications/article/30209617/}\n}"
   },
   {
     "year": 2016,
@@ -947,7 +1011,8 @@ const papers = [
     "authors": [
       "В. А. Шведовский, А. С. Стандрик",
       "V. Shvedovsky, A. Standrik"
-    ]
+    ],
+    "bibtex": "@incollection{istina41029656,\n  author={Шведовский, В. А. and Стандрик, А. С.},\n  title={Алгебра формирования культурных кодов «Востока» и «Запада» на групповых решётках (переход от архаики к современности)},\n  booktitle={Математическое моделирование и информатика социальных процессов},\n  year={2016},\n  volume={18},\n  publisher={Экон-информ},\n  address={Москва},\n  pages={174--194},\n  url={https://istina.msu.ru/publications/article/41029656/}\n}"
   },
   {
     "year": 2016,
@@ -957,7 +1022,8 @@ const papers = [
     "authors": [
       "В. А. Шведовский, А. С. Стандрик",
       "V. Shvedovsky, A. Standrik"
-    ]
+    ],
+    "bibtex": "@inproceedings{istina39283422,\n  author={Шведовский, В. А. and Стандрик, А. С.},\n  title={Измерения культурной идентичности Востока и Запада: эволюционный (диахронный) подход к построению индекса},\n  booktitle={Российское социологическое сообщество: история, современность, место в мировой науке},\n  year={2016},\n  publisher={Скифия-принт},\n  address={Санкт-Петербург},\n  pages={1584--1586},\n  note={Тезисы доклада},\n  url={https://istina.msu.ru/publications/article/39283422/}\n}"
   },
   {
     "year": 2016,
@@ -967,7 +1033,8 @@ const papers = [
     "authors": [
       "В. А. Шведовский, А. Б. Докторович, А. С. Стандрик",
       "V. Shvedovsky, A. Doktorovich, A. Standrik"
-    ]
+    ],
+    "bibtex": "@inproceedings{StandrikBalance2016,\n  author={Шведовский, В. А. and Докторович, А. Б. and Стандрик, А. С.},\n  title={О балансе эффективности экономики и социальной справедливости на базе 2-х и 3-х аргументной производственной функции в модели системы общественного воспроизводства},\n  booktitle={Международная научно-практическая конференция «Россия: Государство и общество в новой реальности. Модели и проекты»},\n  year={2016},\n  publisher={РАНХиГС, Институт государственной службы и управления},\n  address={Москва},\n  url={https://scholar.google.com/citations?view_op=view_citation&user=FwpdIngAAAAJ&citation_for_view=FwpdIngAAAAJ:_FxGoFyzp5QC}\n}"
   },
   {
     "year": 2015,
@@ -977,7 +1044,8 @@ const papers = [
     "authors": [
       "В. А. Шведовский, А. С. Стандрик",
       "V. Shvedovsky, A. Standrik"
-    ]
+    ],
+    "bibtex": "@inproceedings{istina12117878,\n  author={Shvedovsky, V. A. and Standrik, A. S.},\n  title={Group-Lattice approach to computation of social constants in the modelling of evolution paths of the archaic society},\n  booktitle={Proceedings of Fourth China-Russia Conference \"Numerical Algebra with Applications\"},\n  year={2015},\n  publisher={Southern Federal University Publishing},\n  address={Rostov-on-Don},\n  pages={130--133},\n  note={Conference abstract},\n  url={https://istina.msu.ru/publications/article/12117878/}\n}"
   }
 ];
 
@@ -985,6 +1053,10 @@ const papers = [
 const glyphs = {"sem": "M24 8.609c-.848.536-1.436.83-2.146 1.245-4.152 2.509-8.15 5.295-11.247 8.981l-1.488 1.817-4.568-7.268c1.021.814 3.564 3.098 4.603 3.599l3.356-2.526c2.336-1.644 8.946-5.226 11.49-5.848ZM8.046 15.201c.346.277.692.537.969.744.761-3.668.121-7.613-1.886-11.039 3.374-.052 6.731-.087 10.105-.139a14.794 14.794 0 0 1 1.298 5.295c.294-.156.588-.294.883-.433-.104-1.868-.641-3.91-1.662-6.263-4.602-.018-9.188-.018-13.79-.018 2.993 3.547 4.36 7.839 4.083 11.853Zm-.623-.484c.087.086.191.155.277.225-.138-3.409-1.419-6.887-3.824-9.881H1.73c3.098 2.855 4.984 6.299 5.693 9.656Zm-.744-.658c.104.087.208.173.329.277-.9-2.526-2.492-5.018-4.741-7.198H0c2.89 2.076 5.122 4.481 6.679 6.921Z", "orcid": "M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z", "npm": "M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z", "telegram": "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z", "scopus": "M24 19.059l-.14-1.777c-1.426.772-2.945 1.076-4.465 1.076-3.319 0-5.96-2.782-5.96-6.475 0-3.903 2.595-6.31 5.633-6.31 1.917 0 3.39.303 4.792 1.075L24 4.895c-1.286-.608-2.337-.889-4.698-.889-4.534 0-7.97 3.53-7.97 8.017 0 5.12 4.09 7.924 7.9 7.924 1.916 0 3.506-.257 4.768-.888zm-14.954-3.46c0-2.22-1.964-3.225-3.857-4.347C3.716 10.364 2.15 9.756 2.15 8.12c0-1.215.889-2.548 2.642-2.548 1.519 0 2.57.234 3.903 1.029l.117-1.847c-1.239-.514-2.127-.748-4.137-.748C1.8 4.006.047 5.876.047 8.26c0 2.384 2.103 3.413 4.02 4.581 1.426.865 2.922 1.45 2.922 2.992 0 1.496-1.333 2.571-2.922 2.571-1.566 0-2.594-.35-3.786-1.075L0 19.176c1.215.56 2.454.818 4.16.818 2.385 0 4.885-1.473 4.885-4.395z", "cw": "M1.072.142A1.072 1.072 0 0 0 0 1.214v21.572a1.072 1.072 0 0 0 1.072 1.072h21.856A1.072 1.072 0 0 0 24 22.786V1.214A1.072 1.072 0 0 0 22.928.142zm9.736 1.818a.904.904 0 0 1 .828.539.784.784 0 0 1 1.274.493.639.639 0 0 1 .29-.06c.33.008.59.262.625.575a1.322 1.322 0 0 1 .624-.515 1.325 1.325 0 0 1 1.718.71 1.098 1.098 0 0 1 .306-.236 1.102 1.102 0 0 1 1.483.479 1.094 1.094 0 0 1 .12.47.994.994 0 0 1 1.322 1.214.904.904 0 0 1 .874 1.438.784.784 0 0 1 .176 1.356.639.639 0 0 1 .19.224.642.642 0 0 1-.011.613 1.326 1.326 0 0 1 .482.235 1.334 1.334 0 0 1 .258 1.842 1.098 1.098 0 0 1 .35.15 1.102 1.102 0 0 1 .337 1.516 1.094 1.094 0 0 1-.344.344.994.994 0 0 1 .228 1.318 1.006 1.006 0 0 1-.605.434.904.904 0 0 1-.803 1.482.814.814 0 0 0-.008-.04.784.784 0 0 1-1.075.873.639.639 0 0 1-.098.28.625.625 0 0 1-.43.288 1.33 1.33 0 0 1 .023.456 1.334 1.334 0 0 1-1.44 1.173 1.098 1.098 0 0 1 .054.377 1.102 1.102 0 0 1-1.128 1.072 1.098 1.098 0 0 1-.47-.12.994.994 0 0 1-1.696.583.904.904 0 0 1-1.685.075.784.784 0 0 1-1.274-.493.639.639 0 0 1-.29.064.64.64 0 0 1-.621-.58l.004-.007a1.326 1.326 0 0 1-.632.523 1.334 1.334 0 0 1-1.718-.706 1.098 1.098 0 0 1-.306.232 1.102 1.102 0 0 1-1.48-.478 1.094 1.094 0 0 1-.123-.471.994.994 0 0 1-1.318-1.21.904.904 0 0 1-.874-1.442.784.784 0 0 1-.176-1.356.639.639 0 0 1-.194-.224.642.642 0 0 1 .011-.61l.019.004a1.326 1.326 0 0 1-.497-.239 1.334 1.334 0 0 1-.262-1.845 1.098 1.098 0 0 1-.35-.146 1.102 1.102 0 0 1-.337-1.52 1.094 1.094 0 0 1 .347-.34A.994.994 0 0 1 2.88 9a.904.904 0 0 1 .803-1.48.784.784 0 0 1 1.083-.836.639.639 0 0 1 .098-.28.649.649 0 0 1 .433-.288 1.33 1.33 0 0 1-.026-.452A1.334 1.334 0 0 1 6.716 4.49a1.098 1.098 0 0 1-.06-.377 1.101 1.101 0 0 1 1.13-1.073 1.094 1.094 0 0 1 .47.115.994.994 0 0 1 1.696-.579.904.904 0 0 1 .857-.617zM3.683 7.519a.784.784 0 0 0 .008.041l-.004-.04a.904.904 0 0 0-.004-.001zM17.502 19.61a1.098 1.098 0 0 0-.002-.004h-.037a1.334 1.334 0 0 0 .039.004zM13.825 3.507a1.322 1.322 0 0 0-.008.012l.008-.011zm-2.369-.014l-.003.003a.9.9 0 0 1-.665.27.896.896 0 0 1-.583-.232.994.994 0 0 1-.986.732.99.99 0 0 1-.362-.075 1.098 1.098 0 0 1-1.061 1.046 1.326 1.326 0 0 1 .123.736 1.334 1.334 0 0 1-.725 1.035 1.1 1.1 0 0 1 .307.795 1.106 1.106 0 0 1-.232.65c.321.18.53.523.523.915a1.016 1.016 0 0 1-.07.337.915.915 0 0 1 .82.937.923.923 0 0 1-.01.138.74.74 0 0 1 .157-.01c.343.007.627.25.702.57a.661.661 0 0 1 .38-.111c.31.007.561.224.632.511a.418.418 0 0 1 .381-.015 1.352 1.352 0 0 1 .303-.63.418.418 0 0 1-.12-.143.422.422 0 0 1 .004-.392.665.665 0 0 1-.325-1.117.736.736 0 0 1-.359-.336.74.74 0 0 1 .385-1.023.747.747 0 0 0-.06.026.915.915 0 0 1-.201-.262.915.915 0 0 1 .623-1.315V6.53a1.02 1.02 0 0 1 .437-1.371 1.012 1.012 0 0 1 .553-.112 1.11 1.11 0 0 1 .598-1.054 1.12 1.12 0 0 1 .06-.026.642.642 0 0 1-.109-.21.784.784 0 0 1-.455.132.784.784 0 0 1-.662-.396zm4.573 1.512a1.326 1.326 0 0 1-.587.46 1.334 1.334 0 0 1-1.255-.142v-.011a1.11 1.11 0 0 1-.553.66 1.106 1.106 0 0 1-.683.113 1.02 1.02 0 0 1-.553.889 1.016 1.016 0 0 1-.329.105.918.918 0 0 1-.43 1.169.923.923 0 0 1-.127.056.74.74 0 0 1 .086.13.738.738 0 0 1-.168.89.661.661 0 0 1 .28.283.655.655 0 0 1-.149.796.418.418 0 0 1 .153.164c.019.034.03.068.038.101a1.356 1.356 0 0 1 .672-.015.422.422 0 0 1 .056-.142.422.422 0 0 1 .34-.194.665.665 0 0 1 .796-.848.736.736 0 0 1 .112-.478.733.733 0 0 1 1.016-.224.915.915 0 0 1 .127-.306.915.915 0 0 1 1.27-.28.915.915 0 0 1 .179.153 1.02 1.02 0 0 1 1.408-.314 1.012 1.012 0 0 1 .374.422c.355-.24.833-.261 1.214-.015a1.11 1.11 0 0 1 .209.172.642.642 0 0 1 .082-.108.784.784 0 0 1-.332-.337.784.784 0 0 1 .03-.77.9.9 0 0 1-.553-.455.896.896 0 0 1-.075-.624.994.994 0 0 1-1.117-.511.994.994 0 0 1-.104-.359 1.098 1.098 0 0 1-1.427-.43zM5.249 7.37a.784.784 0 0 1-.124.46.784.784 0 0 1-.68.362c.06.235.026.49-.112.71a.896.896 0 0 1-.5.377c.31.325.373.829.12 1.225a.99.99 0 0 1-.255.269 1.098 1.098 0 0 1 .351 1.45 1.326 1.326 0 0 1 .691.276 1.334 1.334 0 0 1 .512 1.154c.28-.064.579-.019.84.15a1.106 1.106 0 0 1 .438.53 1.02 1.02 0 0 1 1.05.03 1.016 1.016 0 0 1 .257.231.914.914 0 0 1 1.225-.224.919.919 0 0 1 .112.086.74.74 0 0 1 .071-.142.74.74 0 0 1 .852-.306.661.661 0 0 1 .1-.381.664.664 0 0 1 .763-.273.418.418 0 0 1 .246-.373 1.36 1.36 0 0 1-.358-.523v-.008a.418.418 0 0 1-.25.075.422.422 0 0 1-.344-.19.665.665 0 0 1-1.132-.243.736.736 0 0 1-.47.149.733.733 0 0 1-.718-.755.915.915 0 0 1-.329.049.915.915 0 0 1-.855-1.177h-.004a1.016 1.016 0 0 1-.993-1.042 1.012 1.012 0 0 1 .168-.534 1.11 1.11 0 0 1-.64-1.035 1.11 1.11 0 0 1 .068-.358.65.65 0 0 1-.1-.019zm11.127 2.133a.913.913 0 0 1-1.225.224.926.926 0 0 1-.112-.082.74.74 0 0 1-.067.142.74.74 0 0 1-.852.302.661.661 0 0 1-.105.385.662.662 0 0 1-.762.277.418.418 0 0 1-.063.212.426.426 0 0 1-.075.086 1.356 1.356 0 0 1 .314.564.418.418 0 0 1 .187-.04.422.422 0 0 1 .343.194.665.665 0 0 1 1.136.242.736.736 0 0 1 .467-.153c.41.008.728.348.72.755a.74.74 0 0 1 0 .008v-.005a.915.915 0 0 1 .326-.052.915.915 0 0 1 .896.941.919.919 0 0 1-.037.236c.564.015 1.008.482.993 1.046a1.012 1.012 0 0 1-.168.534 1.11 1.11 0 0 1 .647 1.035 1.11 1.11 0 0 1-.075.362l.004-.007.1.018a.784.784 0 0 1 .124-.46.784.784 0 0 1 .68-.362.9.9 0 0 1 .112-.71.896.896 0 0 1 .504-.373.994.994 0 0 1-.123-1.225.99.99 0 0 1 .257-.269 1.098 1.098 0 0 1-.35-1.453 1.326 1.326 0 0 1-.696-.273h-.003a1.334 1.334 0 0 1-.512-1.158 1.082 1.082 0 0 1-.837-.145 1.106 1.106 0 0 1-.44-.535 1.02 1.02 0 0 1-1.05-.026 1.016 1.016 0 0 1-.258-.235zm-.094 3.116l-.007.066a.74.74 0 0 0 .007-.066zm-2.864-.259a1.36 1.36 0 0 1-.363.598.418.418 0 0 1 .194.187.422.422 0 0 1-.007.396.665.665 0 0 1 .329 1.113.736.736 0 0 1 .358.336.739.739 0 0 1-.32.994.915.915 0 0 1 .197.261.91.91 0 0 1-.396 1.233.919.919 0 0 1-.224.082v.004a1.02 1.02 0 0 1-.44 1.374 1.012 1.012 0 0 1-.55.109 1.11 1.11 0 0 1-.661 1.083.642.642 0 0 1 .112.21.026.026 0 0 1-.004 0v.003a.784.784 0 0 1 .456-.134.784.784 0 0 1 .661.392.9.9 0 0 1 .665-.27.896.896 0 0 1 .587.236.994.994 0 0 1 .982-.736.99.99 0 0 1 .362.079v.022a1.1 1.1 0 0 1 1.061-1.072 1.326 1.326 0 0 1-.123-.736c.056-.46.34-.837.725-1.035l.003.004a1.102 1.102 0 0 1-.31-.795 1.106 1.106 0 0 1 .232-.654 1.02 1.02 0 0 1-.452-1.251.915.915 0 0 1-.822-.934.923.923 0 0 1 .011-.142.74.74 0 0 1-.157.015.74.74 0 0 1-.698-.572.661.661 0 0 1-.385.112.667.667 0 0 1-.627-.512.418.418 0 0 1-.217.053.418.418 0 0 1-.18-.045zm-.964.93a1.36 1.36 0 0 1-.336.042c-.112 0-.22-.012-.322-.038a.418.418 0 0 1-.06.295.422.422 0 0 1-.343.195.665.665 0 0 1-.792.844.736.736 0 0 1-.112.478.74.74 0 0 1-1.02.224.915.915 0 0 1-.127.306.915.915 0 0 1-1.266.28.919.919 0 0 1-.183-.153v.004a1.02 1.02 0 0 1-1.408.31 1.012 1.012 0 0 1-.374-.418c-.355.239-.83.261-1.214.015a1.113 1.113 0 0 1-.21-.172.65.65 0 0 1-.081.105.784.784 0 0 1 .336.336.784.784 0 0 1-.034.77.89.89 0 0 1 .553.455.896.896 0 0 1 .075.624.994.994 0 0 1 1.12.515.99.99 0 0 1 .101.355 1.098 1.098 0 0 1 1.431.43 1.326 1.326 0 0 1 .587-.46c.43-.172.896-.104 1.255.142a1.106 1.106 0 0 1 .549-.65 1.106 1.106 0 0 1 .683-.108 1.02 1.02 0 0 1 .553-.893 1.02 1.02 0 0 1 .333-.104.916.916 0 0 1 .425-1.17.919.919 0 0 1 .131-.052.736.736 0 0 1-.09-.134.738.738 0 0 1 .169-.886.661.661 0 0 1-.28-.284.67.67 0 0 1 .149-.799.418.418 0 0 1-.15-.164.418.418 0 0 1-.048-.24z", "cr": "M23.134 8.64l-5.973-3.62a.286.286 0 0 0-.412.125l-1.4 3.286 2.842 1.696a.53.53 0 0 1 0 .921l-5.335 3.14-2.267 5.274a.127.127 0 0 0 .052.203.122.122 0 0 0 .134-.035l3.914-2.365 1.545 2.219a.373.373 0 0 0 .309.167h3.708a.367.367 0 0 0 .327-.2.382.382 0 0 0-.018-.386l-2.513-3.852 5.088-3.077c.577-.349.865-.74.865-1.172V9.813c0-.433-.288-.823-.866-1.172zM13.082 4.35L.845 12.052c-.577.348-.858.739-.845 1.171v1.173c.014.432.303.816.866 1.15l6.056 3.496a.286.286 0 0 0 .412-.146l1.36-3.286-2.884-1.633a.518.518 0 0 1-.275-.384.529.529 0 0 1 .254-.537l5.295-3.245 2.183-5.316a.128.128 0 0 0-.04-.142.122.122 0 0 0-.146-.005z", "li": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z", "gh": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12", "scholar": "M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"};
 
 const shapes={
+ code:'<path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4a2 2 0 0 0-2-2h-9A2.5 2.5 0 0 0 2 4.5v9a2 2 0 0 0 2 2h1"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/>',
  world:'<circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.2"/><path d="M3 12h18"/>',
  moon:'<path d="M20.6 14.9A9 9 0 0 1 9.1 3.4a9.1 9.1 0 1 0 11.5 11.5Z"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.5 4.5l1.8 1.8m11.4 11.4 1.8 1.8m0-15L17.7 6.3M6.3 17.7l-1.8 1.8"/>',
@@ -1391,22 +1463,80 @@ gallery.addEventListener('click',e=>{
  if(p.id==='edge'){showExperiment();$('#toggleEdge').onclick=()=>showExperiment(!$('#exp').classList.contains('linked'))}
 });
 const scope={all:['Все работы','All publications'],pre:['Препринты','Preprints'],early:['Статьи и доклады','Papers and talks']};
-$('#totalpapers').textContent=papers.length;
-function papersFor(key){return papers.filter(p=>key==='all'||(p.year===2026)===(key==='pre'))}
+const countPapers=papers.length;
+$('#totalpapers').textContent=countPapers;
+const downloadBib=$('#downloadBib');
+const bibliography=papers.map(p=>p.bibtex).join('\n\n')+'\n';
+downloadBib.href=URL.createObjectURL(new Blob([bibliography],{type:'application/x-bibtex;charset=utf-8'}));
+downloadBib.hidden=false;
+const preprint=p=>p.source==='alphaXiv AI Track';
+function papersFor(key){return papers.filter(p=>key==='all'||preprint(p)===(key==='pre'))}
+function paperEntry(p){
+ const meta=preprint(p)?tr('Препринт · alphaXiv AI Track','Preprint · alphaXiv AI Track'):val(p.authors)+' · '+p.source;
+ const doi=p.doi?'<a class="paper-doi" target="_blank" rel="noopener noreferrer" href="https://doi.org/'+safe(p.doi)+'"><span>DOI</span> '+safe(p.doi)+'</a>':'';
+ const code=p.code?'<a class="paper-code" target="_blank" rel="noopener noreferrer" href="'+safe(p.code)+'" aria-label="'+tr('Код на GitHub для работы ','Code on GitHub for ')+safe(p.title)+'">'+icon('code')+tr('Код','Code')+'</a>':'';
+ const copy=tr('Копировать BibTeX','Copy BibTeX');
+ return '<article class="publication-entry">'+
+  '<a class="publication" target="_blank" rel="noopener noreferrer" href="'+safe(p.url)+'"><span class="year">'+p.year+'</span><span><span class="ptitle">'+safe(p.title)+'</span><span class="meta">'+safe(meta)+'</span></span>'+icon('upRight')+'</a>'+
+  '<div class="paper-tools">'+doi+code+
+  '<button type="button" data-copy-bib="'+safe(p.url)+'" title="'+copy+'" aria-label="'+copy+tr(' для работы ',' for ')+safe(p.title)+'">'+icon('copy')+'BibTeX</button></div></article>';
+}
+function manualCitation(p){
+ const help=tr('Браузер не разрешил копирование. Скопируйте выделенный текст.','Clipboard access is unavailable. Copy the selected text.');
+ showDetail('<div class="inside citation-box"><h2 id="detailtitle">BibTeX</h2><p id="copy-instructions">'+help+'</p><textarea readonly spellcheck="false" aria-label="BibTeX" aria-describedby="copy-instructions"></textarea></div>');
+ const field=sheet.querySelector('textarea');
+ field.value=p.bibtex;
+ field.focus();
+ field.select();
+}
+const publications=$('#pubs');
+publications.addEventListener('click',async e=>{
+ const button=e.target.closest('[data-copy-bib]');
+ if(!button)return;
+ const paper=papers.find(p=>p.url===button.dataset.copyBib);
+ if(!paper)return;
+ try{
+  await navigator.clipboard.writeText(paper.bibtex);
+ }catch{
+  manualCitation(paper);
+  return;
+ }
+ const label=tr('Скопировано','Copied');
+ $('#bibstatus').textContent=label+' · '+paper.title;
+ button.classList.add('copied');
+ button.innerHTML=icon('check')+tr('Готово','Copied');
+ clearTimeout(button.resetTimer);
+ button.resetTimer=setTimeout(()=>{
+  button.classList.remove('copied');
+  button.innerHTML=icon('copy')+'BibTeX';
+ },1800);
+});
 function refreshPubs(){
  const text=query.value.trim().toLowerCase().replaceAll('ё','е');
- const result=papersFor(tab).filter(p=>[p.title,p.source,p.year,...p.authors].join(' ').toLowerCase().replaceAll('ё','е').includes(text));
+ const result=papersFor(tab).filter(p=>[p.title,p.source,p.year,...p.authors,p.doi?'https://doi.org/'+p.doi:'',p.code].join(' ').toLowerCase().replaceAll('ё','е').includes(text));
  pubHint.textContent=tr('Найдено работ — ','Results — ')+result.length;
+ $('#bibstatus').textContent='';
  const current=papersOpen||text?result:result.slice(0,5);
- $('#pubs').innerHTML=current.map(p=>'<a class="publication" target="_blank" rel="noopener noreferrer" href="'+safe(p.url)+'"><span class="year">'+p.year+'</span><span><span class="ptitle">'+safe(p.title)+'</span><span class="meta">'+(p.year===2026?tr('Препринт · alphaXiv AI Track','Preprint · alphaXiv AI Track'):safe(val(p.authors))+' · '+safe(p.source))+'</span></span>'+icon('upRight')+'</a>').join('')||'<div class="empty"><p>'+tr('Совпадений нет.','No matches.')+'</p><button type="button" class="out" id="clear">'+tr('Сбросить поиск','Reset search')+'</button></div>';
+ publications.innerHTML=current.map(paperEntry).join('')||'<div class="empty"><p>'+tr('Совпадений нет.','No matches.')+'</p><button type="button" class="out" id="clear">'+tr('Сбросить поиск','Reset search')+'</button></div>';
  if($('#clear'))$('#clear').onclick=()=>{query.value='';tab='all';papersOpen=false;refreshPubs();query.focus()};
- morePubs.hidden=!!text||result.length<=5;morePubs.setAttribute('aria-expanded',String(papersOpen));
+ morePubs.hidden=!!text||result.length<=5;
+ morePubs.setAttribute('aria-expanded',String(papersOpen));
  morePubs.innerHTML=icon(papersOpen?'minus':'plus')+(papersOpen?tr('Свернуть','Show less'):tr('Показать все','Show all')+' ('+result.length+')');
  all('#papertabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
 }
-$('#papertabs').onclick=e=>{let b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;papersOpen=false;refreshPubs()};
+$('#papertabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;papersOpen=false;refreshPubs()};
 query.addEventListener('input',refreshPubs);
-morePubs.addEventListener('click',()=>{papersOpen=!papersOpen;const pos=morePubs.getBoundingClientRect().top;refreshPubs();if(!papersOpen)scrollBy({top:morePubs.getBoundingClientRect().top-pos,behavior:'instant'});else{const pub=$('#pubs').children[5];pub?.focus({preventScroll:true});pub?.scrollIntoView({block:'nearest'})}});
+morePubs.addEventListener('click',()=>{
+ papersOpen=!papersOpen;
+ const pos=morePubs.getBoundingClientRect().top;
+ refreshPubs();
+ if(!papersOpen)scrollBy({top:morePubs.getBoundingClientRect().top-pos,behavior:'instant'});
+ else{
+  const pub=publications.querySelectorAll('.publication')[5];
+  pub?.focus({preventScroll:true});
+  pub?.scrollIntoView({block:'nearest'});
+ }
+});
 function closeMenu(){
  nav.classList.remove('shown');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label',tr('Открыть меню','Open menu'));menu.innerHTML=icon('menu');
 }
@@ -1439,7 +1569,8 @@ function showLanguage(code){
  labels.forEach(([el,ru,en])=>el.textContent=tr(ru,en));
  aLabels.forEach(([el,ru,en])=>el.setAttribute('aria-label',tr(ru,en)));
  $('#me img').alt=tr('Антон Стандрик','Anton Standrik');
- query.placeholder=tr('Поиск по работам','Search publications');query.setAttribute('aria-label',query.placeholder);
+ $('#downloadBib .download-count').textContent=countPapers+tr(' работ',' works');
+ query.placeholder=tr('Название, автор или DOI','Title, author or DOI');query.setAttribute('aria-label',query.placeholder);
  $('#papertabs').innerHTML=Object.keys(scope).map(k=>'<button type="button" data-tab="'+k+'">'+val(scope[k])+'<span>'+papersFor(k).length+'</span></button>').join('');
  setTheme();closeMenu();refreshProjects();refreshPubs();renderMap();curr();
 }
