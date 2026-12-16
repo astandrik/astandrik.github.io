@@ -189,6 +189,7 @@ h1{font-weight:755;letter-spacing:-.061em;font-size:clamp(70px,6.6vw,100px);line
 .paper-tools a,.paper-tools button{display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;min-height:34px;min-width:0;overflow-wrap:anywhere}
 .paper-tools .ico{width:16px;height:16px;stroke-width:1.9}
 .paper-tools .paper-doi{color:var(--accent);font-variant-numeric:tabular-nums}
+.paper-archive{color:var(--accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .paper-doi span{font-size:10px;letter-spacing:.04em;font-weight:780;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);padding:1px 4px;border-radius:5px}
 .paper-tools a:hover,.paper-tools button:hover,.paper-tools .copied{color:var(--accent)}
 .paper-tools a:hover,.paper-tools button:hover{text-decoration:underline;text-underline-offset:3px}
@@ -416,6 +417,7 @@ dialog[open]{animation:appear .19s ease-out}
  .p-head img,.bigicon{height:50px;width:50px}
  .btnrow{gap:16px;margin-top:23px}
  .btnrow .out{min-height:42px;font-size:14px}
+ .btnrow .paper-archive{min-height:44px}
  .close{top:8px;right:8px;width:44px;height:44px}
  #exp{padding:12px}
  .inside p{font-size:15px}
@@ -450,6 +452,7 @@ dialog[open]{animation:appear .19s ease-out}
  .paper-tools .ico{width:14px;height:14px}
  .paper-tools a,.paper-tools button{gap:4px}
  .paper-doi span{border:none;padding:0}
+ .btnrow .paper-archive{font-size:13px}
  .utils{gap:2px}
  .utils .divide{display:none}
  .lead{font-size:13px}
@@ -879,6 +882,7 @@ const papers = [
       "Anton Standrik"
     ],
     "doi": "10.83249/dkjj-rn82",
+    "archive": {"project": "bench", "doi": "10.5281/zenodo.25303450"},
     "code": "https://github.com/astandrik/lean-certificate-benchmarks/tree/3670cd59c1f57c4e0bfc9692b797f1b8c5f2606b/full-builds",
     "bibtex": "@misc{Standrik2026LeanCertificates,\n  author    = {Standrik, Anton},\n  title     = {{Module grouping in two Lean 4 search certificates}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 1},\n  doi       = {10.83249/dkjj-rn82},\n  url       = {https://www.alphaxiv.org/abs/2612.lean-search-certificate-module-grouping}\n}"
   },
@@ -1455,11 +1459,17 @@ function showExperiment(active=false){
  $('#toggleEdge').setAttribute('aria-pressed',String(active));
  $('.reading').textContent=active?tr('Чтобы разъединить A и B, нужно убрать минимум два ребра.','At least two edges must be removed to disconnect A and B.'):tr('Достаточно убрать одну перемычку, чтобы разъединить A и B.','Removing the single bridge disconnects A and B.');
 }
+function archiveLink(archive){
+ if(!archive)return '';
+ const label=tr('Код и данные на Zenodo','Code and data on Zenodo');
+ return '<a class="out paper-archive" target="_blank" rel="noopener noreferrer" href="https://doi.org/'+safe(archive.doi)+'" aria-label="'+label+' · '+safe(archive.doi)+'"><span>Zenodo · '+safe(archive.doi)+'</span>'+icon('upRight')+'</a>';
+}
 gallery.addEventListener('click',e=>{
  const tile=e.target.closest('[data-project]');if(!tile)return;
  const p=projects.find(x=>x.id===tile.dataset.project);
+ const archive=papers.find(paper=>paper.archive?.project===p.id)?.archive;
  const directories=p.directories?'<div class="directories" role="group" aria-label="'+tr('Каталоги проекта','Project directories')+'">'+p.directories.map(item=>anchor(...item)).join('')+'</div>':'';
- showDetail('<div class="inside"><div class="cat">'+p.kind+'</div><h2 id="detailtitle">'+safe(val(p.title))+'</h2><p>'+safe(val(p.note))+'</p>'+(p.id==='edge'?experiment():'')+'<div class="btnrow">'+anchor('GitHub',p.url,'button primary',brand('gh'))+(p.extra?anchor(...p.extra):'')+'</div>'+directories+'</div>');
+ showDetail('<div class="inside"><div class="cat">'+p.kind+'</div><h2 id="detailtitle">'+safe(val(p.title))+'</h2><p>'+safe(val(p.note))+'</p>'+(p.id==='edge'?experiment():'')+'<div class="btnrow">'+anchor('GitHub',p.url,'button primary',brand('gh'))+(p.extra?anchor(...p.extra):'')+archiveLink(archive)+'</div>'+directories+'</div>');
  if(p.id==='edge'){showExperiment();$('#toggleEdge').onclick=()=>showExperiment(!$('#exp').classList.contains('linked'))}
 });
 const scope={all:['Все работы','All publications'],pre:['Препринты','Preprints'],early:['Статьи и доклады','Papers and talks']};
@@ -1479,7 +1489,7 @@ function paperEntry(p){
  return '<article class="publication-entry">'+
   '<a class="publication" target="_blank" rel="noopener noreferrer" href="'+safe(p.url)+'"><span class="year">'+p.year+'</span><span><span class="ptitle">'+safe(p.title)+'</span><span class="meta">'+safe(meta)+'</span></span>'+icon('upRight')+'</a>'+
   '<div class="paper-tools">'+doi+code+
-  '<button type="button" data-copy-bib="'+safe(p.url)+'" title="'+copy+'" aria-label="'+copy+tr(' для работы ',' for ')+safe(p.title)+'">'+icon('copy')+'BibTeX</button></div></article>';
+  '<button type="button" data-copy-bib="'+safe(p.url)+'" title="'+copy+'" aria-label="'+copy+tr(' для работы ',' for ')+safe(p.title)+'">'+icon('copy')+'BibTeX</button>'+archiveLink(p.archive)+'</div></article>';
 }
 function manualCitation(p){
  const help=tr('Браузер не разрешил копирование. Скопируйте выделенный текст.','Clipboard access is unavailable. Copy the selected text.');
@@ -1513,7 +1523,7 @@ publications.addEventListener('click',async e=>{
 });
 function refreshPubs(){
  const text=query.value.trim().toLowerCase().replaceAll('ё','е');
- const result=papersFor(tab).filter(p=>[p.title,p.source,p.year,...p.authors,p.doi?'https://doi.org/'+p.doi:'',p.code].join(' ').toLowerCase().replaceAll('ё','е').includes(text));
+ const result=papersFor(tab).filter(p=>[p.title,p.source,p.year,...p.authors,p.doi?'https://doi.org/'+p.doi:'',p.code,p.archive?'https://doi.org/'+p.archive.doi:''].join(' ').toLowerCase().replaceAll('ё','е').includes(text));
  pubHint.textContent=tr('Найдено работ — ','Results — ')+result.length;
  $('#bibstatus').textContent='';
  const current=papersOpen||text?result:result.slice(0,5);
