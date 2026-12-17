@@ -7,6 +7,7 @@
 <title>Anton Standrik — YDB, Developer Tools and Mathematics</title>
 <meta name="description" content="Lead Software Engineer at Yandex. Explore my work on YDB, coding agents, graph theory and formal proofs in Lean 4.">
 <link rel="canonical" href="https://astandrik.github.io/">
+<meta name="yandex-verification" content="1af3d49a409b4fec" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anton Standrik">
 <meta property="og:url" content="https://astandrik.github.io/">
@@ -172,6 +173,8 @@ h1{font-weight:755;letter-spacing:-.061em;font-size:clamp(70px,6.6vw,100px);line
 .paperfilters button:not([aria-pressed=true]):hover{background:var(--quiet)}
 .paperfilters span{font-size:13px}
 .shelf p{margin:2px 8px 20px;text-wrap:pretty}
+.catalog-link{display:block;width:fit-content;color:var(--accent);font-size:15px;font-weight:700;margin-top:10px;line-height:1.65}
+.catalog-link:hover{text-decoration:underline;text-underline-offset:3px}
 .msu-thesis{width:fit-content;max-width:100%;margin-top:8px;color:var(--accent);line-height:1.45}
 .msu-thesis .ico{flex:none}
 .search{border-radius:12px;border:1px solid var(--line);padding:9px 14px;gap:10px;background:var(--solid)}
@@ -480,6 +483,12 @@ dialog[open]{animation:appear .19s ease-out}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+@media(max-width:615px){
+ .catalog-link{display:flex;align-items:center;min-height:44px;margin-top:3px}
+}
+@media(max-width:375px){
+ .paper-tools .paper-archive{gap:2px;font-size:11px}
+}
 @media print{
  header,footer,.ctas,.mtools,.filters,.shelf,.more,#morepubs{display:none}
  .hero{display:block}
@@ -667,11 +676,12 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
      <h2><span data-ru="Публикации">Publications</span><sup id="totalpapers">20</sup></h2>
      <a class="out" href="https://orcid.org/0009-0004-3091-4951" target="_blank" rel="noopener noreferrer"><span data-ru="Профиль ORCID">View ORCID</span><i data-i="upRight"></i></a>
    </div>
-   <noscript><p class="fallback"><a href="https://scholar.google.com/citations?user=FwpdIngAAAAJ">Google Scholar</a> <a href="https://www.semanticscholar.org/author/Anton-Standrik/115705892">Semantic Scholar</a> <a href="https://istina.msu.ru/workers/21090972/">ISTINA MSU</a></p></noscript>
+   <noscript><p class="fallback"><a href="https://scholar.google.com/citations?user=FwpdIngAAAAJ">Google Scholar</a> <a href="https://www.semanticscholar.org/author/Anton-Standrik/115705892">Semantic Scholar</a> <a href="https://istina.msu.ru/workers/21090972/">ISTINA MSU</a> <a href="papers/index.html">Preprint summaries</a> <a href="papers/ru/index.html" lang="ru">Аннотации препринтов</a></p></noscript>
    <div class="library">
      <div class="shelf">
        <div class="paperfilters" role="group" id="papertabs" aria-label="Publication type" data-label-ru="Тип работы"></div>
        <p><span data-ru="В МГУ я моделировал эволюцию общества на групповых решётках. Спустя десять лет вернулся к этой теме с ИИ и Lean 4. Работы 2026 года — препринты alphaXiv AI Track.">At Moscow State University I used group lattices to model how societies evolve. A decade later I returned to this work with AI and Lean 4. The 2026 papers are alphaXiv AI Track preprints.</span>
+         <a class="catalog-link" href="papers/index.html" data-ru="Аннотации препринтов →">Preprint summaries →</a>
          <a class="out msu-thesis" href="https://vm.cs.msu.ru/study/bachelor/diploma?page=2#:~:text=%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D1%80%D0%B8%D0%BA%20%D0%90%D0%BD%D1%82%D0%BE%D0%BD%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87" target="_blank" rel="noopener noreferrer"><span data-ru="Дипломная работа в архиве МГУ, 2015">2015 thesis in the MSU archive</span><i data-i="upRight"></i></a>
        </p>
        <label class="search"><i data-i="search"></i><input id="search" type="search" placeholder="Title, author or DOI" aria-label="Title, author or DOI" autocomplete="off"></label>
@@ -702,6 +712,7 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
 <dialog id="detail" aria-labelledby="detailtitle"><div class="sheet" id="sheet"></div></dialog>
 <script>
 'use strict';
+const paperSlugs={"10.83249/p1g5-t874":"squarefree-denominators","10.83249/m76g-a550":"single-source-mincuts","10.83249/b5vm-kk97":"dag-reachability","10.83249/kqrv-m232":"one-missing-cut-family","10.83249/97w7-ma06":"permutation-closure","10.83249/dkjj-rn82":"lean-module-grouping","10.83249/7p4k-9p26":"axial-time-constant","10.83249/m119-6d24":"five-run-lengths","10.83249/b6yb-7483":"consecutive-unit-gcd-runs","10.83249/21fm-e586":"lea-coulson-window","10.83249/rfs5-y154":"squarefree-inversion"};
 /* Positions in the desktop and mobile diagrams are independent. The original
    site works entirely from these public URLs and editorial descriptions. */
 const P = (id, group, name, url, color, point, phone, size, ru, en, related=[]) =>
@@ -914,9 +925,9 @@ const papers = [
       "Anton Standrik"
     ],
     "doi": "10.83249/7p4k-9p26",
-    "archive": {"doi": "10.5281/zenodo.25305549"},
-    "code": "https://github.com/astandrik/eden-fpp-lean/releases/tag/eden-kernel-v3",
-    "bibtex": "@misc{Standrik2026FirstPassage,\n  author    = {Standrik, Anton},\n  title     = {{Improved Certified Bounds for the Axial Time Constant in Exponential First-Passage Percolation}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 3},\n  doi       = {10.83249/7p4k-9p26},\n  url       = {https://www.alphaxiv.org/abs/2612.eden-fpp-lean}\n}"
+    "archive": {"doi": "10.5281/zenodo.25305549", "version": "v3"},
+    "code": "https://github.com/astandrik/eden-fpp-lean/releases/tag/eden-kernel-v4",
+    "bibtex": "@misc{Standrik2026FirstPassage,\n  author    = {Standrik, Anton},\n  title     = {{Improved Certified Bounds for the Axial Time Constant in Exponential First-Passage Percolation}},\n  year      = {2026},\n  month     = dec,\n  publisher = {alphaXiv},\n  note      = {AI Track, preprint, version 4},\n  doi       = {10.83249/7p4k-9p26},\n  url       = {https://www.alphaxiv.org/abs/2612.eden-fpp-lean}\n}"
   },
   {
     "year": 2026,
@@ -1480,8 +1491,9 @@ function showExperiment(active=false){
 }
 function archiveLink(archive){
  if(!archive)return '';
- const label=tr('Код и данные на Zenodo','Code and data on Zenodo');
- return '<a class="out paper-archive" target="_blank" rel="noopener noreferrer" href="https://doi.org/'+safe(archive.doi)+'" aria-label="'+label+' · '+safe(archive.doi)+'"><span>Zenodo · '+safe(archive.doi)+'</span>'+icon('upRight')+'</a>';
+ const version=archive.version?' '+archive.version:'';
+ const label=tr('Код и данные на Zenodo','Code and data on Zenodo')+version;
+ return '<a class="out paper-archive" target="_blank" rel="noopener noreferrer" href="https://doi.org/'+safe(archive.doi)+'" aria-label="'+label+' · '+safe(archive.doi)+'"><span>Zenodo'+safe(version)+' · '+safe(archive.doi)+'</span>'+icon('upRight')+'</a>';
 }
 gallery.addEventListener('click',e=>{
  const tile=e.target.closest('[data-project]');if(!tile)return;
@@ -1504,11 +1516,13 @@ function paperEntry(p){
  const meta=preprint(p)?tr('Препринт · alphaXiv AI Track','Preprint · alphaXiv AI Track'):val(p.authors)+' · '+p.source;
  const doi=p.doi?'<a class="paper-doi" target="_blank" rel="noopener noreferrer" href="https://doi.org/'+safe(p.doi)+'"><span>DOI</span> '+safe(p.doi)+'</a>':'';
  const code=p.code?'<a class="paper-code" target="_blank" rel="noopener noreferrer" href="'+safe(p.code)+'" aria-label="'+tr('Код на GitHub для работы ','Code on GitHub for ')+safe(p.title)+'">'+icon('code')+tr('Код','Code')+'</a>':'';
+ const slug=paperSlugs[p.doi];
+ const summary=slug?'<a class="paper-summary" href="papers/'+tr('ru/','')+slug+'.html" aria-label="'+tr('Аннотация работы ','Summary of ')+safe(p.title)+'">'+tr('Аннотация','Summary')+'</a>':'';
  const copy=tr('Копировать BibTeX','Copy BibTeX');
  return '<article class="publication-entry">'+
   '<a class="publication" target="_blank" rel="noopener noreferrer" href="'+safe(p.url)+'"><span class="year">'+p.year+'</span><span><span class="ptitle">'+safe(p.title)+'</span><span class="meta">'+safe(meta)+'</span></span>'+icon('upRight')+'</a>'+
   '<div class="paper-tools">'+doi+code+
-  '<button type="button" data-copy-bib="'+safe(p.url)+'" title="'+copy+'" aria-label="'+copy+tr(' для работы ',' for ')+safe(p.title)+'">'+icon('copy')+'BibTeX</button>'+archiveLink(p.archive)+'</div></article>';
+  '<button type="button" data-copy-bib="'+safe(p.url)+'" title="'+copy+'" aria-label="'+copy+tr(' для работы ',' for ')+safe(p.title)+'">'+icon('copy')+'BibTeX</button>'+archiveLink(p.archive)+summary+'</div></article>';
 }
 function manualCitation(p){
  const help=tr('Браузер не разрешил копирование. Скопируйте выделенный текст.','Clipboard access is unavailable. Copy the selected text.');
@@ -1598,6 +1612,7 @@ function showLanguage(code){
  labels.forEach(([el,ru,en])=>el.textContent=tr(ru,en));
  aLabels.forEach(([el,ru,en])=>el.setAttribute('aria-label',tr(ru,en)));
  $('#me img').alt=tr('Антон Стандрик','Anton Standrik');
+ $('.catalog-link').href=tr('papers/ru/index.html','papers/index.html');
  $('#downloadBib .download-count').textContent=countPapers+tr(' работ',' works');
  query.placeholder=tr('Название, автор или DOI','Title, author or DOI');query.setAttribute('aria-label',query.placeholder);
  $('#papertabs').innerHTML=Object.keys(scope).map(k=>'<button type="button" data-tab="'+k+'">'+val(scope[k])+'<span>'+papersFor(k).length+'</span></button>').join('');

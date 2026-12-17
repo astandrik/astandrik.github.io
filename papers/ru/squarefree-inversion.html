@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Как восстановить бесквадратное число по индексу избыточности · Антон Стандрик</title>
+<meta name="description" content="Что можно восстановить по дроби σ(n)/n, а что останется известным, если сохранить только её знаменатель?">
+<meta name="author" content="Антон Стандрик">
+<link rel="canonical" href="https://astandrik.github.io/papers/ru/squarefree-inversion.html">
+<link rel="alternate" hreflang="en" href="https://astandrik.github.io/papers/squarefree-inversion.html">
+<link rel="alternate" hreflang="ru" href="https://astandrik.github.io/papers/ru/squarefree-inversion.html">
+<link rel="alternate" hreflang="x-default" href="https://astandrik.github.io/papers/squarefree-inversion.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как восстановить бесквадратное число по индексу избыточности">
+<meta property="og:site_name" content="Антон Стандрик">
+<meta property="og:description" content="Что можно восстановить по дроби σ(n)/n, а что останется известным, если сохранить только её знаменатель?">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://astandrik.github.io/papers/ru/squarefree-inversion.html">
+<meta name="citation_title" content="Inverting the Abundancy Index on Squarefree Integers. Verified recovery, enumeration and counting in Lean 4">
+<meta name="citation_author" content="Anton Standrik">
+<meta name="citation_publication_date" content="2026/12/12">
+<meta name="citation_doi" content="10.83249/rfs5-y154">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://astandrik.github.io/papers/ru/squarefree-inversion.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://astandrik.github.io/papers/ru/squarefree-inversion.html","inLanguage":"ru","name":"Как восстановить бесквадратное число по индексу избыточности","description":"Что можно восстановить по дроби σ(n)/n, а что останется известным, если сохранить только её знаменатель?","mainEntity":{"@type":"ScholarlyArticle","@id":"https://doi.org/10.83249/rfs5-y154","headline":"Inverting the Abundancy Index on Squarefree Integers. Verified recovery, enumeration and counting in Lean 4","name":"Inverting the Abundancy Index on Squarefree Integers. Verified recovery, enumeration and counting in Lean 4","inLanguage":"en","author":{"@type":"Person","@id":"https://orcid.org/0009-0004-3091-4951","name":"Anton Standrik","url":"https://astandrik.github.io/"},"datePublished":"2026-12-12","dateModified":"2026-12-12","version":"v1","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.83249/rfs5-y154"},"url":"https://www.alphaxiv.org/abs/2612.squarefree-abundancy-inversion","genre":"Preprint","isAccessibleForFree":true,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://www.alphaxiv.org/abs/2612.squarefree-abundancy-inversion.pdf"},"sameAs":["https://doi.org/10.83249/rfs5-y154"]}}</script>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MiIgaGVpZ2h0PSI0MiIgdmlld0JveD0iMCAwIDQyIDQyIiBmaWxsPSJub25lIj48ZyBzdHJva2U9IiM2NzQ5ZTgiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNNSAyMSAxMyA3aDE2bDggMTQtOCAxNEgxM1oiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0ibTUgMjEgMjQgMTRWN0w1IDIxWm0zMiAwTDEzIDM1VjdaIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PGcgZmlsbD0iIzY3NDllOCI+PGNpcmNsZSBjeD0iNSIgY3k9IjIxIiByPSI0Ii8+PGNpcmNsZSBjeD0iMTMiIGN5PSI3IiByPSI0Ii8+PGNpcmNsZSBjeD0iMjkiIGN5PSI3IiByPSI0Ii8+PGNpcmNsZSBjeD0iMzciIGN5PSIyMSIgcj0iNCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzUiIHI9IjQiLz48Y2lyY2xlIGN4PSIxMyIgY3k9IjM1IiByPSI0Ii8+PC9nPjwvc3ZnPgo=" type="image/svg+xml">
+<link rel="stylesheet" href="../research.css">
+<script>try{if(localStorage.getItem('as-site-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="../research.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top wrap">
+ <a class="brand" href="../../index.html?lang=ru" aria-label="astandrik"><svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42" fill="none"><g stroke="#6749e8" stroke-width="4" stroke-linecap="round"><path d="M5 21 13 7h16l8 14-8 14H13Z" stroke-width="2.5"/><path d="m5 21 24 14V7L5 21Zm32 0L13 35V7Z" stroke-width="3"/></g><g fill="#6749e8"><circle cx="5" cy="21" r="4"/><circle cx="13" cy="7" r="4"/><circle cx="29" cy="7" r="4"/><circle cx="37" cy="21" r="4"/><circle cx="29" cy="35" r="4"/><circle cx="13" cy="35" r="4"/></g></svg>
+<span>astandrik</span></a>
+ <nav aria-label="Навигация">
+  <a class="profile" href="../../index.html?lang=ru#research">Публикации</a>
+  <a class="lang" lang="en" hreflang="en" href="../squarefree-inversion.html" aria-label="Read in English">EN</a>
+  <button id="theme" hidden data-light="Светлая тема" data-dark="Тёмная тема"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18Z"/></svg></button>
+ </nav>
+</header>
+<main class="wrap" id="main"><article>
+  <header class="intro">
+    <div class="kicker"><a href="index.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>Все препринты</a><span>Теория чисел</span></div>
+    <h1>Как восстановить бесквадратное число по индексу избыточности</h1>
+    <p class="original" lang="en">Inverting the Abundancy Index on Squarefree Integers. Verified recovery, enumeration and counting in Lean 4</p>
+    <div class="by"><a href="https://orcid.org/0009-0004-3091-4951" rel="author">Антон Стандрик</a><span>Препринт · alphaXiv AI Track</span><span>v1 · <time datetime="2026-12-12">12 декабря 2026 г.</time></span></div>
+  </header>
+  <div class="reading">
+   <div class="text">
+    <p class="lead">Что можно восстановить по дроби σ(n)/n, а что останется известным, если сохранить только её знаменатель?</p>
+    <figure><strong>σ(n) / n</strong><figcaption>сумма делителей, делённая на само число</figcaption></figure>
+    <h2>Результат</h2>
+    <p>Полное значение дроби однозначно определяет бесквадратное натуральное число n, если оно существует. У одного знаменателя может быть сколь угодно много прообразов. Число d встречается в знаменателе в точности тогда, когда оно бесквадратно и взаимно просто с суммой своих делителей.</p><p>В Lean 4 проверены алгоритмы для обеих задач. По дроби можно восстановить n или установить, что подходящего числа нет. По знаменателю можно перечислить все варианты или вычислить только их количество, заранее не ограничивая n.</p>
+    <p class="about">Препринт подготовлен с участием ИИ. Полный текст доступен на английском языке.</p>
+    <details id="bibtex"><summary>Как цитировать <span>BibTeX</span></summary>
+     <pre><code>@misc{Standrik2026SquarefreeAbundancy,
+  author    = {Standrik, Anton},
+  title     = {{Inverting the Abundancy Index on Squarefree Integers. Verified recovery, enumeration and counting in Lean 4}},
+  year      = {2026},
+  month     = dec,
+  publisher = {alphaXiv},
+  note      = {AI Track, preprint, version 1},
+  doi       = {10.83249/rfs5-y154},
+  url       = {https://www.alphaxiv.org/abs/2612.squarefree-abundancy-inversion}
+}</code></pre>
+     <button id="copy" hidden data-done="Скопировано" data-selected="Текст выделен для копирования" aria-live="polite">Скопировать BibTeX</button>
+    </details>
+   </div>
+   <aside aria-label="Материалы">
+  <div class="actions"><a class="ext primary" target="_blank" rel="noopener noreferrer" href="https://www.alphaxiv.org/abs/2612.squarefree-abundancy-inversion.pdf">Читать PDF<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><a class="ext " target="_blank" rel="noopener noreferrer" href="https://www.alphaxiv.org/abs/2612.squarefree-abundancy-inversion">alphaXiv<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
+  <dl>
+    <dt>DOI препринта</dt><dd><a class="ext doi" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.83249/rfs5-y154">10.83249/rfs5-y154<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dd>
+    <dt>Исходный код</dt><dd><a class="ext source" target="_blank" rel="noopener noreferrer" href="https://github.com/astandrik/squarefree-abundancy-lean">GitHub<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dd>
+    
+  </dl>
+  
+ </aside>
+  </div>
+ </article>
+ <a class="next" href="squarefree-denominators.html"><span>Следующая работа</span><b>Сколько бесквадратных чисел дают один знаменатель индекса избыточности?</b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></main>
+<footer class="wrap"><a href="../../index.html?lang=ru">Антон Стандрик</a><a href="../../index.html?lang=ru#research">Все публикации</a><a class="ext " target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0004-3091-4951">ORCID<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></footer>
+</body>
+</html>
