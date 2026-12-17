@@ -75,7 +75,7 @@ nav a:hover,.out:hover,.lang:hover,.theme:hover,.menu:hover,.end a:hover{color:v
 .hero{display:grid;grid-template-columns:40fr 60fr;gap:2%;align-items:center;padding:40px 0 45px}
 .bio{padding:0 0 5px;min-width:0}
 .lead{gap:10px;font-size:clamp(14px,1.23vw,18px);letter-spacing:-.025em;font-weight:640}
-.yandex{display:grid;place-items:center;border-radius:50%;width:1.5em;height:1.5em;line-height:1;background:#f1371f;font:500 1.12em/1 Arial,sans-serif;color:white}
+.yandex{width:1.68em;height:1.68em;flex:none;letter-spacing:0;text-rendering:geometricPrecision}
 h1{font-weight:755;letter-spacing:-.061em;font-size:clamp(70px,6.6vw,100px);line-height:1.03;margin:25px 0 26px -.045em}
 .point{color:var(--accent);display:inline-block;clip-path:circle(.063em at 61% 82%);background:var(--accent);width:.188em;margin-left:.055em}
 .intro{font-weight:490;line-height:1.66;color:var(--text);font-size:clamp(16px,1.28vw,19px);max-width:min(440px,97%);letter-spacing:-.015em;text-wrap:pretty}
@@ -627,7 +627,7 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
 <main>
  <section class="wrap hero" aria-labelledby="name">
    <div class="bio">
-     <div class="lead"><span class="yandex" aria-hidden="true">Я</span><span data-ru="Ведущий разработчик в Яндексе">Lead Software Engineer at Yandex</span></div>
+     <div class="lead"><svg class="yandex" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#f1371f"/><text x="12" y="12" dy=".36em" text-anchor="middle" font-size="16" fill="white" data-ru="Я">Y</text></svg><span data-ru="Ведущий разработчик в Яндексе">Lead Software Engineer at Yandex</span></div>
      <h1 id="name"><span data-ru="Антон">Anton</span><br><span data-ru="Стандрик">Standrik</span><span class="point">.</span></h1>
      <p class="intro" data-ru="Развиваю веб-интерфейс YDB и инструменты для разработчиков. В свободное время исследую графы и теорию чисел с помощью ИИ и Lean 4.">I build the YDB web interface and tools for developers. Outside work, I use AI and Lean 4 to explore graph theory and number theory.</p>
      <div class="ctas">
