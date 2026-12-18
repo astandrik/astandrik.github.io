@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://astandrik.github.io/</loc></url>
   <url><loc>https://astandrik.github.io/papers/</loc></url>
+  <url><loc>https://astandrik.github.io/papers/local-duplicate-suppression.html</loc></url>
   <url><loc>https://astandrik.github.io/papers/hypergraph-counting-thresholds.html</loc></url>
   <url><loc>https://astandrik.github.io/papers/squarefree-denominators.html</loc></url>
   <url><loc>https://astandrik.github.io/papers/single-source-mincuts.html</loc></url>
@@ -15,6 +16,7 @@
   <url><loc>https://astandrik.github.io/papers/lea-coulson-window.html</loc></url>
   <url><loc>https://astandrik.github.io/papers/squarefree-inversion.html</loc></url>
   <url><loc>https://astandrik.github.io/papers/ru/</loc></url>
+  <url><loc>https://astandrik.github.io/papers/ru/local-duplicate-suppression.html</loc></url>
   <url><loc>https://astandrik.github.io/papers/ru/hypergraph-counting-thresholds.html</loc></url>
   <url><loc>https://astandrik.github.io/papers/ru/squarefree-denominators.html</loc></url>
   <url><loc>https://astandrik.github.io/papers/ru/single-source-mincuts.html</loc></url>
