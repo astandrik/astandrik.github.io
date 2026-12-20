@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://astandrik.github.io/sitemap.xml
+Sitemap: https://astandrik.com/sitemap.xml

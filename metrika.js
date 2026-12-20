@@ -1,6 +1,6 @@
 'use strict';
 
-if (location.hostname === 'astandrik.github.io' && !window.ym) {
+if (location.hostname === 'astandrik.com' && !window.ym) {
   const id = 115169524;
   window.ym = function () {
     window.ym.a.push(arguments);
