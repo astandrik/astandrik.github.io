@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Anton Standrik — YDB, Developer Tools and Mathematics</title>
-<meta name="description" content="Lead Software Engineer at Yandex. Explore my work on YDB, coding agents, graph theory and formal proofs in Lean 4.">
+<meta name="description" content="Lead Software Engineer at Yandex. Explore my work on YDB, coding agents, vector search, graph theory and formal proofs in Lean 4.">
 <link rel="canonical" href="https://astandrik.com/">
 <meta name="yandex-verification" content="1af3d49a409b4fec" />
 <meta name="google-site-verification" content="EqQwkNY8XIXYmGqOi_nJm_ahjBIb1a9o-L8rpOnj1eQ" />
@@ -14,18 +14,18 @@
 <meta property="og:url" content="https://astandrik.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Anton Standrik — YDB, Developer Tools and Mathematics">
-<meta property="og:description" content="Lead Software Engineer at Yandex. Explore my work on YDB, coding agents, graph theory and formal proofs in Lean 4.">
+<meta property="og:description" content="Lead Software Engineer at Yandex. Explore my work on YDB, coding agents, vector search, graph theory and formal proofs in Lean 4.">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/8037318?s=460&amp;v=4">
 <meta property="og:image:width" content="400">
 <meta property="og:image:height" content="400">
 <meta property="og:image:alt" content="Anton Standrik">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Anton Standrik — YDB, Developer Tools and Mathematics">
-<meta name="twitter:description" content="Lead Software Engineer at Yandex. Explore my work on YDB, coding agents, graph theory and formal proofs in Lean 4.">
+<meta name="twitter:description" content="Lead Software Engineer at Yandex. Explore my work on YDB, coding agents, vector search, graph theory and formal proofs in Lean 4.">
 <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/8037318?s=460&amp;v=4">
 <meta name="twitter:image:alt" content="Anton Standrik">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Anton Standrik","alternateName":"Антон Стандрик","url":"https://astandrik.com/","jobTitle":"Lead Software Engineer","worksFor":{"@type":"Organization","name":"Yandex"},"sameAs":["https://github.com/astandrik","https://www.linkedin.com/in/astandrik/","https://orcid.org/0009-0004-3091-4951","https://www.alphaxiv.org/@anton-standrik","https://scholar.google.com/citations?user=FwpdIngAAAAJ","https://www.semanticscholar.org/author/Anton-Standrik/115705892","https://www.scopus.com/authid/detail.uri?authorId=57212894432"],"knowsAbout":["YDB","TypeScript","Lean 4","Graph theory","Developer tools"]}
+{"@context":"https://schema.org","@type":"Person","name":"Anton Standrik","alternateName":"Антон Стандрик","url":"https://astandrik.com/","jobTitle":"Lead Software Engineer","worksFor":{"@type":"Organization","name":"Yandex"},"sameAs":["https://github.com/astandrik","https://www.linkedin.com/in/astandrik/","https://orcid.org/0009-0004-3091-4951","https://www.alphaxiv.org/@anton-standrik","https://scholar.google.com/citations?user=FwpdIngAAAAJ","https://www.semanticscholar.org/author/Anton-Standrik/115705892","https://www.scopus.com/authid/detail.uri?authorId=57212894432"],"knowsAbout":["YDB","TypeScript","Lean 4","Graph theory","Vector search","Developer tools"]}
 </script>
 <noscript><style>.atlas,.utils,nav,.moreprojects,.library{display:none!important}.hero{display:block;min-height:auto}.fallback{padding:14px 0;font-size:17px;line-height:2}.fallback a{color:var(--accent);text-decoration:underline;margin-right:1em}</style></noscript>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MiIgaGVpZ2h0PSI0MiIgdmlld0JveD0iMCAwIDQyIDQyIiBmaWxsPSJub25lIj48ZyBzdHJva2U9IiM2NzQ5ZTgiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNNSAyMSAxMyA3aDE2bDggMTQtOCAxNEgxM1oiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0ibTUgMjEgMjQgMTRWN0w1IDIxWm0zMiAwTDEzIDM1VjdaIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PGcgZmlsbD0iIzY3NDllOCI+PGNpcmNsZSBjeD0iNSIgY3k9IjIxIiByPSI0Ii8+PGNpcmNsZSBjeD0iMTMiIGN5PSI3IiByPSI0Ii8+PGNpcmNsZSBjeD0iMjkiIGN5PSI3IiByPSI0Ii8+PGNpcmNsZSBjeD0iMzciIGN5PSIyMSIgcj0iNCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzUiIHI9IjQiLz48Y2lyY2xlIGN4PSIxMyIgY3k9IjM1IiByPSI0Ii8+PC9nPjwvc3ZnPgo=">
@@ -156,6 +156,15 @@ h1{font-weight:755;letter-spacing:-.061em;font-size:clamp(70px,6.6vw,100px);line
 .work{display:grid;grid-template-columns:repeat(3,1fr);gap:42px 23px}
 .workcard{display:flex;flex-direction:column;align-items:start;text-align:left;border-radius:18px;min-width:0;align-self:start}
 .workcard:hover .worktitle{color:var(--accent)}
+@media(min-width:616px){
+ .workcard[data-project="lab"]{grid-column:1/-1;display:grid;grid-template-columns:calc((100% - 46px)/3) 1fr;grid-template-rows:1fr auto 1fr;column-gap:32px}
+ .workcard[data-project="lab"] .art{grid-row:1/4;align-self:center}
+ .workcard[data-project="lab"] .metadata{align-self:end;margin-top:0}
+ .workcard[data-project="lab"] .worktext{max-width:52ch}
+}
+@media(min-width:616px) and (max-width:864px){
+ .workcard[data-project="lab"]{grid-template-columns:calc(50% - 10px) 1fr;grid-template-rows:auto auto 1fr;column-gap:20px}
+}
 .art{width:100%;overflow:hidden;display:block;border-radius:19px;aspect-ratio:480/256;isolation:isolate}
 .art svg{display:block;width:100%;height:auto;transition:transform .44s cubic-bezier(.2,.67,.42,.97)}
 .workcard:hover .art svg{transform:scale(1.037)}
@@ -633,7 +642,7 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
    <div class="bio">
      <div class="lead"><svg class="yandex" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#f1371f"/><text x="12" y="12" dy=".36em" text-anchor="middle" font-size="16" fill="white" data-ru="Я">Y</text></svg><span data-ru="Ведущий разработчик в Яндексе">Lead Software Engineer at Yandex</span></div>
      <h1 id="name"><span data-ru="Антон">Anton</span><br><span data-ru="Стандрик">Standrik</span><span class="point">.</span></h1>
-     <p class="intro" data-ru="Развиваю веб-интерфейс YDB и инструменты для разработчиков. В свободное время исследую графы и теорию чисел с помощью ИИ и Lean 4.">I build the YDB web interface and tools for developers. Outside work, I use AI and Lean 4 to explore graph theory and number theory.</p>
+     <p class="intro" data-ru="Развиваю веб-интерфейс YDB и инструменты для разработчиков. С помощью ИИ и Lean 4 исследую векторный поиск, графы и теорию чисел.">I build the YDB web interface and tools for developers. I use AI and Lean 4 to study vector search, graph algorithms and number theory.</p>
      <div class="ctas">
        <a class="button primary" href="https://t.me/astandrik" target="_blank" rel="noopener noreferrer"><i data-logo="telegram"></i><span data-ru="Написать мне">Message me</span></a>
        <a class="button secondary" href="https://github.com/astandrik" target="_blank" rel="noopener noreferrer"><i data-logo="gh"></i>GitHub<i data-i="upRight"></i></a>
@@ -675,7 +684,7 @@ Platform icons derived from Simple Icons v13, CC0. Trademarks belong to their ow
      <a class="out" href="https://github.com/astandrik?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-ru="Все на GitHub">All on GitHub</span><i data-i="upRight"></i></a>
    </div>
    <div id="work" class="work"></div>
-   <noscript><p class="fallback"><a href="https://github.com/ydb-platform/ydb-embedded-ui">YDB Embedded UI</a> <a href="https://github.com/astandrik/edge-sensitivity-lean">Graph connectivity</a> <a href="https://github.com/astandrik/ydb-qdrant">ydb-qdrant</a></p></noscript>
+   <noscript><p class="fallback"><a href="https://github.com/ydb-platform/ydb-embedded-ui">YDB Embedded UI</a> <a href="https://github.com/astandrik/edge-sensitivity-lean">Graph connectivity</a> <a href="https://github.com/astandrik/ydb-qdrant">ydb-qdrant</a> <a href="https://github.com/astandrik/research-lab">Research Lab</a></p></noscript>
    <div class="moreprojects"><button class="more" type="button" id="moreprojects" aria-controls="work" aria-expanded="false"></button></div>
  </section>
  <section class="wrap block papers" id="research">
@@ -761,8 +770,8 @@ const social = [
     'Опыт работы с интерфейсами баз данных и инструментами для разработчиков, стек и профессиональные интересы.',
     'My experience building database interfaces and developer tools, including the stack I work with.'),
   P('alpha','science','alphaXiv','https://www.alphaxiv.org/@anton-standrik','#ed4037',[390,81],[177,86],62,
-    'Мои препринты в AI Track. Среди тем — связность графов, теория чисел и проверка доказательств в Lean 4.',
-    'My AI Track preprints on graph connectivity, number theory and proof checking in Lean 4.',
+    'Мои препринты в AI Track. Среди тем — векторный поиск, связность графов, теория чисел и проверка доказательств в Lean 4.',
+    'My AI Track preprints on vector search, graph connectivity, number theory and proof checking in Lean 4.',
     [[['Исследование графов','Graph connectivity'],'https://www.alphaxiv.org/abs/2612.edge-sensitivity-lean']]),
   P('lts','science','Left to Solve','https://lefttosolve.com/a/astandrik','#313342',[498,44],[257,28],46,
     'Вклад в работу над открытыми задачами. Здесь можно посмотреть, какие шаги сведения одной задачи к другой проверены в Lean.',
@@ -839,7 +848,13 @@ const projects=[
    intro:['Меняется ли время проверки, если собрать одни и те же доказательства в меньшее число модулей?','Does grouping the same proofs into fewer modules change checking time?'],
    note:['Вместе с ИИ я сравнил два набора доказательств в 48 полных сборках. Для первого измерения показали ускорение. Для второго разброс оказался слишком большим, чтобы уверенно судить о результате.',
          'With AI assistance, I compared two sets of proofs across 48 full builds. The first showed a speedup. In the second, the uncertainty was too large to draw a firm conclusion.'],
-   extra:[['Эксперимент и данные','Experiment and data'],projectsRoot+'lean-certificate-benchmarks/tree/3670cd59c1f57c4e0bfc9692b797f1b8c5f2606b/full-builds']}
+   extra:[['Эксперимент и данные','Experiment and data'],projectsRoot+'lean-certificate-benchmarks/tree/3670cd59c1f57c4e0bfc9692b797f1b8c5f2606b/full-builds']},
+  {id:'lab',title:'Research Lab',kind:'Python · SQLite · Lean 4',url:projectsRoot+'research-lab',visual:'notebook',
+   intro:['Локальный журнал исследований. Помогает вспомнить, что уже проверяли, почему идея не сработала и когда стоит вернуться к ней.',
+          'A local research notebook that tracks what you tested, why an idea failed and when to revisit it.'],
+   note:['В журнале можно найти похожую задачу, посмотреть ход проверки и заново проверить доказательство в Lean 4 в отдельной копии. Данные хранятся локально в SQLite. Версию 0.2.0 опубликовал коллектив Research Lab Contributors.',
+         'Find a related problem, trace a decision back to the evidence or recheck a Lean 4 proof in an isolated workspace. The notebook stores its data locally in SQLite. Research Lab Contributors published version 0.2.0.'],
+   extra:[['Архив 0.2.0 на Zenodo','Zenodo archive · 0.2.0'],'https://doi.org/10.5281/zenodo.25446185']}
 ];
 
 const papers = [
@@ -1298,6 +1313,16 @@ function artwork(type){
    a+=c(...xy,hot?16:12,hot?'#ffaf64':'#70fcd8',.14)+c(...xy,hot?7:5.7,hot?'#ffae52':'#79efd4',1,'stroke="#ecfff9" stroke-width="1.35"');
   }
   if(type==='check')a+='<path d="m205 122 27 26 57-70" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/>';
+ } else if(type==='notebook'){
+  a=base('#d8efe9');
+  for(let x=0;x<480;x+=16)for(let y=0;y<256;y+=16)a+=c(x,y,1,'#286752',.2);
+  a+='<g transform="rotate(-7 240 128)"><rect x="124" y="41" width="242" height="194" rx="14" fill="#154c45" opacity=".10"/><rect x="119" y="29" width="242" height="194" rx="14" fill="#145449"/><rect x="131" y="23" width="224" height="192" rx="12" fill="#fffdf3"/>';
+  for(let y=52;y<200;y+=26)a+=line(117,y,143,y,'#30695f','stroke-width="7" stroke-linecap="round"')+c(144,y,3,'#143f37');
+  for(let y=57;y<190;y+=26)a+=line(164,y,329,y,'#d6e5dd','stroke-width="1.5"');
+  a+='<path d="M183 84V164M183 110C228 110 207 149 250 149H304M183 84H250L303 58" fill="none" stroke="#177569" stroke-width="4" stroke-linejoin="round"/>';
+  for(const [x,y]of [[183,84],[183,110],[183,164],[250,149],[250,84],[303,58]])a+=c(x,y,7,'#fffdf3',1,'stroke="#177569" stroke-width="4"');
+  a+=c(304,149,19,'#f7a362')+'<path d="m295 149 6 6 12-13" stroke="#472c25" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  for(const [x,y]of [[71,71],[392,111],[381,188],[88,182]])a+=costar(x,y,6,'#338875');
  } else if(type==='vector'){
   a=base('#ffe3cf');
   const spots=[];
@@ -1594,9 +1619,9 @@ const pubHint=$('#pubnote'),morePubs=$('#morepubs'),query=$('#search'),moreProje
 let projectsOpen=false,papersOpen=false,tab='all';
 const gallery=$('#work');
 function refreshProjects(){
- gallery.innerHTML=projects.slice(0,projectsOpen?6:3).map((p,i)=>'<button type="button" class="workcard" data-project="'+p.id+'" aria-haspopup="dialog"><span class="art">'+artwork(p.visual)+'</span><span class="metadata">'+p.kind+'</span><span class="worktitle"><span>'+safe(val(p.title))+'</span>'+icon('upRight')+'</span><span class="worktext">'+safe(val(p.intro))+'</span></button>').join('');
+ gallery.innerHTML=(projectsOpen?projects:projects.slice(0,3)).map((p,i)=>'<button type="button" class="workcard" data-project="'+p.id+'" aria-haspopup="dialog"><span class="art">'+artwork(p.visual)+'</span><span class="metadata">'+p.kind+'</span><span class="worktitle"><span>'+safe(val(p.title))+'</span>'+icon('upRight')+'</span><span class="worktext">'+safe(val(p.intro))+'</span></button>').join('');
  moreProjects.setAttribute('aria-expanded',String(projectsOpen));
- moreProjects.innerHTML=icon(projectsOpen?'minus':'plus')+(projectsOpen?tr('Свернуть','Show less'):tr('Ещё 3 проекта','3 more projects'));
+ moreProjects.innerHTML=icon(projectsOpen?'minus':'plus')+(projectsOpen?tr('Свернуть','Show less'):tr('Ещё 4 проекта','4 more projects'));
 }
 moreProjects.addEventListener('click',()=>{
  projectsOpen=!projectsOpen;const pos=moreProjects.getBoundingClientRect().top;refreshProjects();
@@ -1731,7 +1756,7 @@ function showLanguage(code){
  root.lang=code;language.querySelector('span').textContent=tr('EN','RU');
  language.setAttribute('aria-label',tr('Switch to English','Переключить на русский'));
  document.title=tr('Антон Стандрик — YDB, инструменты разработчика и математика',titleEN);
- const description=tr('Проекты и исследования Антона Стандрика. Интерфейсы YDB, инструменты для ИИ-агентов, теория графов и проверка доказательств в Lean 4.',descEN);
+ const description=tr('Проекты и исследования Антона Стандрика. Интерфейсы YDB, инструменты для ИИ-агентов, векторный поиск, теория графов и проверка доказательств в Lean 4.',descEN);
  for(const el of all('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]'))el.content=description;
  for(const el of all('meta[property="og:title"],meta[name="twitter:title"]'))el.content=document.title;
  for(const el of all('meta[property="og:site_name"],meta[property="og:image:alt"],meta[name="twitter:image:alt"]'))el.content=tr('Антон Стандрик','Anton Standrik');
