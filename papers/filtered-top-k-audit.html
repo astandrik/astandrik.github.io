@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The Cost of Auditing Filtered Top-k Search · Anton Standrik</title>
+<meta name="description" content="Suppose a fast scorer and an exact scorer have already ranked the same pages. What is the smallest stopping threshold that preserves the ordered top k for every subset of sources?">
+<meta name="author" content="Anton Standrik">
+<link rel="canonical" href="https://astandrik.com/papers/filtered-top-k-audit.html">
+<link rel="alternate" hreflang="en" href="https://astandrik.com/papers/filtered-top-k-audit.html">
+<link rel="alternate" hreflang="ru" href="https://astandrik.com/papers/ru/filtered-top-k-audit.html">
+<link rel="alternate" hreflang="x-default" href="https://astandrik.com/papers/filtered-top-k-audit.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Cost of Auditing Filtered Top-k Search">
+<meta property="og:site_name" content="Anton Standrik">
+<meta property="og:description" content="Suppose a fast scorer and an exact scorer have already ranked the same pages. What is the smallest stopping threshold that preserves the ordered top k for every subset of sources?">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://astandrik.com/papers/filtered-top-k-audit.html">
+<meta name="citation_title" content="The Cost of Auditing Filtered Top-k Search">
+<meta name="citation_author" content="Anton Standrik">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_doi" content="10.83249/m3n6-th10">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://astandrik.com/papers/filtered-top-k-audit.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://astandrik.com/papers/filtered-top-k-audit.html","inLanguage":"en","name":"The Cost of Auditing Filtered Top-k Search","description":"Suppose a fast scorer and an exact scorer have already ranked the same pages. What is the smallest stopping threshold that preserves the ordered top k for every subset of sources?","mainEntity":{"@type":"ScholarlyArticle","@id":"https://doi.org/10.83249/m3n6-th10","headline":"The Cost of Auditing Filtered Top-k Search","name":"The Cost of Auditing Filtered Top-k Search","inLanguage":"en","author":{"@type":"Person","@id":"https://orcid.org/0009-0004-3091-4951","name":"Anton Standrik","url":"https://astandrik.com/"},"datePublished":"2026-12-21","dateModified":"2026-12-21","version":"v1","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.83249/m3n6-th10"},"url":"https://www.alphaxiv.org/abs/2612.filtered-top-k-audit","genre":"Preprint","isAccessibleForFree":true,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://www.alphaxiv.org/abs/2612.filtered-top-k-audit.pdf"},"sameAs":["https://doi.org/10.83249/m3n6-th10"]}}</script>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MiIgaGVpZ2h0PSI0MiIgdmlld0JveD0iMCAwIDQyIDQyIiBmaWxsPSJub25lIj48ZyBzdHJva2U9IiM2NzQ5ZTgiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNNSAyMSAxMyA3aDE2bDggMTQtOCAxNEgxM1oiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0ibTUgMjEgMjQgMTRWN0w1IDIxWm0zMiAwTDEzIDM1VjdaIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PGcgZmlsbD0iIzY3NDllOCI+PGNpcmNsZSBjeD0iNSIgY3k9IjIxIiByPSI0Ii8+PGNpcmNsZSBjeD0iMTMiIGN5PSI3IiByPSI0Ii8+PGNpcmNsZSBjeD0iMjkiIGN5PSI3IiByPSI0Ii8+PGNpcmNsZSBjeD0iMzciIGN5PSIyMSIgcj0iNCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzUiIHI9IjQiLz48Y2lyY2xlIGN4PSIxMyIgY3k9IjM1IiByPSI0Ii8+PC9nPjwvc3ZnPgo=" type="image/svg+xml">
+<link rel="stylesheet" href="research.css">
+<script>try{if(localStorage.getItem('as-site-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="research.js"></script>
+<script defer src="../metrika.js"></script>
+</head>
+<body>
+<noscript><img hidden src="https://mc.yandex.ru/watch/115169524" alt=""></noscript>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+ <a class="brand" href="../index.html" aria-label="astandrik"><svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42" fill="none"><g stroke="#6749e8" stroke-width="4" stroke-linecap="round"><path d="M5 21 13 7h16l8 14-8 14H13Z" stroke-width="2.5"/><path d="m5 21 24 14V7L5 21Zm32 0L13 35V7Z" stroke-width="3"/></g><g fill="#6749e8"><circle cx="5" cy="21" r="4"/><circle cx="13" cy="7" r="4"/><circle cx="29" cy="7" r="4"/><circle cx="37" cy="21" r="4"/><circle cx="29" cy="35" r="4"/><circle cx="13" cy="35" r="4"/></g></svg>
+<span>astandrik</span></a>
+ <nav aria-label="Navigation">
+  <a class="profile" href="../index.html#research">Publications</a>
+  <a class="lang" lang="ru" hreflang="ru" href="ru/filtered-top-k-audit.html" aria-label="Читать по-русски">RU</a>
+  <button id="theme" hidden data-light="Light mode" data-dark="Dark mode"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18Z"/></svg></button>
+ </nav>
+</header>
+<main class="wrap" id="main"><article>
+  <header class="intro">
+    <div class="kicker"><a href="index.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>All preprints</a><span>Experiments</span></div>
+    <h1>The Cost of Auditing Filtered Top-k Search</h1>
+
+    <div class="by"><a href="https://orcid.org/0009-0004-3091-4951" rel="author">Anton Standrik</a><span>Preprint · alphaXiv AI Track</span><span>v1 · <time datetime="2026-12-21">21 December 2026</time></span></div>
+  </header>
+  <div class="reading">
+   <div class="text">
+    <p class="lead">Suppose a fast scorer and an exact scorer have already ranked the same pages. What is the smallest stopping threshold that preserves the ordered top k for every subset of sources?</p>
+    <figure><strong>107</strong><figcaption>source documents contributed 5,648 pages. A filter may include or exclude each source independently</figcaption></figure>
+    <h2>Result</h2>
+    <p>Let n count the records and m the nonempty sources. For fixed k ≥ 2 and m ≥ 8k, an exact audit needs Θ(m · min{m, √(n − m + 1)}) evaluations of an unknown monotone weight in the worst case. If that weight factors into two functions of one variable, the bound drops to Θ(m). The lower bound assumes that the algorithm learns the weight through numerical queries. A known formula can behave differently.</p><p>On 336 queries reused from an earlier study, pruning dominated targets reduced the mean time to compute a threshold for k = 2 from 51.51 to 22.44 microseconds. This measures one offline calculation on supplied rankings. It excludes the cost of building the rankings and serving a live query.</p>
+    <p class="about">This preprint was prepared with AI assistance. The full text is available in English.</p>
+    <details id="bibtex"><summary>Cite this preprint <span>BibTeX</span></summary>
+     <pre><code>@misc{Standrik2026FilteredTopKAudit,
+  author    = {Standrik, Anton},
+  title     = {The Cost of Auditing Filtered Top-k Search},
+  year      = {2026},
+  month     = dec,
+  publisher = {alphaXiv},
+  note      = {AI Track, preprint, version 1},
+  doi       = {10.83249/m3n6-th10},
+  url       = {https://www.alphaxiv.org/abs/2612.filtered-top-k-audit}
+}</code></pre>
+     <button id="copy" hidden data-done="Copied" data-selected="Text selected for copying" aria-live="polite">Copy BibTeX</button>
+    </details>
+   </div>
+   <aside aria-label="Resources">
+  <div class="actions"><a class="ext primary" target="_blank" rel="noopener noreferrer" href="https://www.alphaxiv.org/abs/2612.filtered-top-k-audit.pdf">Read PDF<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><a class="ext " target="_blank" rel="noopener noreferrer" href="https://www.alphaxiv.org/abs/2612.filtered-top-k-audit">alphaXiv<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
+  <dl>
+    <dt>DOI of the preprint</dt><dd><a class="ext doi" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.83249/m3n6-th10">10.83249/m3n6-th10<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dd>
+    <dt>Source code</dt><dd><a class="ext source" target="_blank" rel="noopener noreferrer" href="https://github.com/astandrik/filtered-top-k-audit">GitHub<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dd>
+    <dt>Supplement</dt><dd><a class="ext report" target="_blank" rel="noopener noreferrer" href="https://github.com/astandrik/filtered-top-k-audit/releases/download/v1.0.0/supplement.pdf">Mathematical supplement (PDF)<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dd>
+    <dt>Archived code</dt><dd><a class="ext archive" target="_blank" rel="noopener noreferrer" href="https://zenodo.org/records/25496468">Zenodo<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><span class="archive-id">10.5281/zenodo.25496468</span></dd>
+  </dl>
+
+ </aside>
+  </div>
+ </article>
+ <a class="next" href="vector-search-cache.html"><span>Next preprint</span><b>When Does a Vector Search Cache Pay Off under Concurrent Updates?</b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></main>
+<footer class="wrap"><a href="../index.html">Anton Standrik</a><a href="../index.html#research">All publications</a><a class="ext " target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0004-3091-4951">ORCID<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></footer>
+</body>
+</html>
