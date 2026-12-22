@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://astandrik.com/</loc></url>
   <url><loc>https://astandrik.com/papers/</loc></url>
+  <url><loc>https://astandrik.com/papers/two-batch-top-k.html</loc></url>
   <url><loc>https://astandrik.com/papers/filtered-top-k-audit.html</loc></url>
   <url><loc>https://astandrik.com/papers/vector-search-cache.html</loc></url>
   <url><loc>https://astandrik.com/papers/paired-calibration.html</loc></url>
@@ -24,6 +25,7 @@
   <url><loc>https://astandrik.com/papers/lea-coulson-window.html</loc></url>
   <url><loc>https://astandrik.com/papers/squarefree-inversion.html</loc></url>
   <url><loc>https://astandrik.com/papers/ru/</loc></url>
+  <url><loc>https://astandrik.com/papers/ru/two-batch-top-k.html</loc></url>
   <url><loc>https://astandrik.com/papers/ru/filtered-top-k-audit.html</loc></url>
   <url><loc>https://astandrik.com/papers/ru/vector-search-cache.html</loc></url>
   <url><loc>https://astandrik.com/papers/ru/paired-calibration.html</loc></url>
