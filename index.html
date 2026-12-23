@@ -776,7 +776,7 @@ const social = [
   P('lts','science','Left to Solve','https://lefttosolve.com/a/astandrik','#313342',[498,44],[257,28],46,
     'Вклад в работу над открытыми задачами. Здесь можно посмотреть, какие шаги сведения одной задачи к другой проверены в Lean.',
     'My contributions to open problems. The profile records individual reduction steps checked in Lean.'),
-  P('orcid','science','ORCID','https://orcid.org/0009-0004-3091-4951','#88b825',[527,183],[253,165],68,
+  P('orcid','science','ORCID','https://orcid.org/0009-0004-3091-4951','#88b825',[527,183],[259,190],68,
     'Общая библиография от первых работ в МГУ до новых препринтов. Мой постоянный идентификатор — 0009-0004-3091-4951.',
     'My bibliography, from my first papers at Moscow State University to recent preprints. My persistent identifier is 0009-0004-3091-4951.'),
   P('scholar','science','Google Scholar','https://scholar.google.com/citations?user=FwpdIngAAAAJ','#387bee',[678,125],[325,111],56,
@@ -804,7 +804,11 @@ const social = [
   P('scispace','science','SciSpace','https://scispace.com/authors/anton-standrik-109coifzsl','#6446ce',[598,260],[306,276],46,
     'Карточка автора с нашей статьёй 2016 года о моделировании эволюции общества. Мы написали её вместе с Вячеславом Шведовским и Юрием Биланом.',
     'My author page lists the 2016 paper on modelling social evolution that I co-authored with Vyacheslav Shvedovsky and Yuriy Bilan.',
-    [['Economics & Sociology','https://doi.org/10.14254/2071-789X.2016/9-2/9']])
+    [['Economics & Sociology','https://doi.org/10.14254/2071-789X.2016/9-2/9']]),
+  P('rinc','science',['РИНЦ','RSCI'],'https://www.elibrary.ru/author_profile.asp?id=1376885','#b82d3d',[687,481],[249,103],46,
+    'Мои работы и цитирования в Российском индексе научного цитирования. Мой AuthorID — 1376885, SPIN-код — 8150-2549.',
+    'My publications and citations in the Russian Science Citation Index. My AuthorID is 1376885 and my SPIN code is 8150-2549.',
+    [[['Публикации','Publications'],'https://www.elibrary.ru/author_items.asp?authorid=1376885']])
 ];
 const profile = Object.fromEntries(social.map(p=>[p.id,p]));
 const links = [
@@ -815,7 +819,7 @@ const links = [
  ['gh','alpha',-13,true],['alpha','orcid',10,true],['orcid','sem',12,true],
  ['scopus','oa',-14,true],['cr','li',12,true],['gh','li',35,true],
  ['gh','glama',-8],['orcid','scispace',10],['glama','claw',10,true],['scispace','sem',5,true],
- ['orcid','colab',-8],['colab','scholar',6,true]
+ ['orcid','colab',-8],['colab','scholar',6,true],['msu','rinc',-10],['oa','rinc',9,true]
 ];
 const groupLabel={all:['Все','All'],dev:['Разработка','Engineering'],science:['Наука','Research'],people:['Карьера и блог','Career & writing']};
 const projects=[
@@ -1318,6 +1322,7 @@ function brand(id){
  if(id==='lts')inner='<g stroke="currentColor" stroke-width="1.9" fill="none"><circle cx="12" cy="12" r="9.7"/><path d="M7 7h10v10H7zM12 2v20M2 12h20" stroke-width="1.2"/></g><circle cx="12" cy="12" r="3"/>';
  if(id==='glama')inner='<path d="M12 1.2 23 7.1 12 13 1 7.1Z"/><path d="m1 12 3-1.6 8 4.3 8-4.3 3 1.6-11 6Z" opacity=".78"/><path d="m1 17 3-1.6 8 4.3 8-4.3 3 1.6-11 6Z" opacity=".55"/>';
  if(id==='colab')inner='<path d="M18.5 5.5a9 9 0 1 0 0 13M6 5.5l5.5 6.5L6 18.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><circle cx="11.5" cy="12" r="3"/>';
+ if(id==='rinc')inner='<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2-3-2-6-3-10-2zM12 7v14M5 9l4 1M5 13l4 1M15 10l4-1M15 14l4-1"/></g>';
  if(id==='scispace')inner='<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="8"/><path d="m16.5 16.5 5 5M7 8.5h7m-7 4h4"/></g>';
  return '<svg class="brand" viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>';
 }
@@ -1459,11 +1464,11 @@ function drawNodes(){
  // Landscape phones reserve the right side of the dialog for the map controls.
  const compactPoints=widePhone&&isAll&&w<470?{
   npm:[100,57],gh:[207,153],claw:[48,166],glama:[136,271],cr:[78,371],
-  orcid:[483,153],scholar:[664,74],scopus:[694,202],scispace:[590,249],sem:[482,364],colab:[482,257],baz:[432,469],career:[280,488],msu:[588,475],lts:[529,40]
+  orcid:[483,153],scholar:[664,74],scopus:[694,202],scispace:[590,249],sem:[482,364],colab:[482,257],baz:[432,469],career:[280,488],msu:[573,475],lts:[529,40],rinc:[695,484]
  }:{};
  const positions={
   dev:phone?[[183,57],[53,139],[316,139],[58,320],[186,414],[311,320]]:[[370,67],[135,154],[615,154],[147,360],[375,444],[603,360]],
-  science:phone?[[62,109],[182,36],[298,103],[321,202],[316,322],[134,427],[63,338],[50,218],[181,126],[264,422],[190,323]]:[[251,71],[427,47],[578,89],[669,206],[648,338],[486,440],[312,447],[143,374],[85,235],[501,248],[121,112]],
+  science:phone?[[62,109],[182,36],[298,103],[321,202],[316,322],[134,427],[63,338],[50,218],[181,126],[264,422],[190,323],[114,192]]:[[251,71],[427,47],[578,89],[669,206],[648,338],[486,440],[312,447],[143,374],[85,235],[501,248],[121,112],[243,231]],
   people:phone?[[186,84],[79,337],[286,337]]:[[370,86],[177,364],[565,364]]
  };
  const pos=(p,i)=>isAll?(phone?p.phone:p.point):positions[category][i];
