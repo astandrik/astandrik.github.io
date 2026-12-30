@@ -84,18 +84,22 @@ sup{font-size:.36em;vertical-align:super;margin-left:.42em;letter-spacing:-.02em
 .filters button{font-size:14px;font-weight:680;padding:10px 15px;min-height:44px;border-radius:30px;border:1px solid var(--line)}
 .filters [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .list{list-style:none;padding:0;margin-bottom:48px}
-.list li{border-top:1px solid var(--line)}
-.list a{display:grid;grid-template-columns:60px minmax(0,1fr) 36px;gap:24px;padding:36px 0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;border-top:1px solid var(--line)}
+.list .entry{display:grid;grid-template-columns:60px minmax(0,1fr) 36px;gap:24px;padding:36px 0}
 .list h2{margin:12px 0 10px;max-width:900px}
 .list .num{font-size:20px;font-weight:670;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .list p{max-width:815px;color:var(--body);text-wrap:pretty}
-.list svg{justify-self:end;align-self:center}
+.list .entry svg{justify-self:end;align-self:center}
+.list .catalog-pdf{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:max-content;min-height:44px;padding:8px 13px;color:var(--accent);background:var(--quiet);border-radius:10px;font-size:14px;font-weight:700}
+.list .catalog-pdf svg{width:18px;height:18px}
+.list .catalog-pdf:hover{box-shadow:0 0 0 2px var(--accent)}
 @media(max-width:900px){
  .reading{gap:38px;grid-template-columns:minmax(0,1fr) 252px}
  .actions{gap:8px}
  .actions .ext{font-size:14px;padding-inline:10px}
  figure strong{font-size:31px}
- .list a{gap:14px;grid-template-columns:42px minmax(0,1fr) 28px}
+ .list li{gap:16px}
+ .list .entry{gap:14px;grid-template-columns:42px minmax(0,1fr) 28px}
 }
 @media(max-width:760px){
  .top{height:74px}
@@ -111,7 +115,8 @@ sup{font-size:.36em;vertical-align:super;margin-left:.42em;letter-spacing:-.02em
  p.lead{font-size:21px}
  figure{padding:22px 20px;margin:26px 0 34px}
  figure strong{font-size:clamp(28px,7.6vw,36px)}
- .list a{padding:25px 0;grid-template-columns:minmax(0,1fr) 22px;gap:10px}
+ .list li{display:block;padding:24px 0}
+ .list .entry{padding:0 0 14px;grid-template-columns:minmax(0,1fr) 22px;gap:10px}
  .list .num,.profile{display:none}
  .list svg{width:21px}
  .list p{font-size:15px}
@@ -137,7 +142,7 @@ sup{font-size:.36em;vertical-align:super;margin-left:.42em;letter-spacing:-.02em
 }
 @media print{
  .top,footer,.next,.filters,#copy,.skip{display:none}
- .reading,.list a{display:block}
+ .reading,.list .entry{display:block}
  body{background:white;color:black}
  article,.list li{break-inside:avoid}
  .ext{color:inherit}
