@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://astandrik.com/</loc></url>
   <url><loc>https://astandrik.com/papers/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://astandrik.com/papers/frank-wolfe-exact-termination.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://astandrik.com/papers/frank-wolfe-rectangle-degrees.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://astandrik.com/papers/thin-cubic-fields.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://astandrik.com/papers/nk-coefficient-24.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://astandrik.com/papers/click-gap-audit.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -44,6 +46,8 @@
   <url><loc>https://astandrik.com/papers/lea-coulson-window.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://astandrik.com/papers/squarefree-inversion.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://astandrik.com/papers/ru/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://astandrik.com/papers/ru/frank-wolfe-exact-termination.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://astandrik.com/papers/ru/frank-wolfe-rectangle-degrees.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://astandrik.com/papers/ru/thin-cubic-fields.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://astandrik.com/papers/ru/nk-coefficient-24.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://astandrik.com/papers/ru/click-gap-audit.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -85,6 +89,8 @@
   <url><loc>https://astandrik.com/papers/ru/consecutive-unit-gcd-runs.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://astandrik.com/papers/ru/lea-coulson-window.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://astandrik.com/papers/ru/squarefree-inversion.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://astandrik.com/papers/frank-wolfe-exact-termination.pdf</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://astandrik.com/papers/frank-wolfe-rectangle-degrees.pdf</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://astandrik.com/papers/thin-cubic-fields.pdf</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://astandrik.com/papers/nk-coefficient-24.pdf</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://astandrik.com/papers/click-gap-audit.pdf</loc><lastmod>2026-12-30</lastmod></url>

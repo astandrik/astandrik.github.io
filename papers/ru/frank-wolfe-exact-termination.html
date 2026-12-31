@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Точная остановка метода Франка — Вульфа на многогранниках · Антон Стандрик</title>
+<meta name="description" content="Если метод из любой точки рано или поздно находит точный минимум, можно ли заранее назвать число шагов, которого хватит всем?">
+<meta name="author" content="Антон Стандрик">
+<link rel="canonical" href="https://astandrik.com/papers/ru/frank-wolfe-exact-termination.html">
+<link rel="alternate" hreflang="en" href="https://astandrik.com/papers/frank-wolfe-exact-termination.html">
+<link rel="alternate" hreflang="ru" href="https://astandrik.com/papers/ru/frank-wolfe-exact-termination.html">
+<link rel="alternate" hreflang="x-default" href="https://astandrik.com/papers/frank-wolfe-exact-termination.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Точная остановка метода Франка — Вульфа на многогранниках">
+<meta property="og:site_name" content="Антон Стандрик">
+<meta property="og:description" content="Если метод из любой точки рано или поздно находит точный минимум, можно ли заранее назвать число шагов, которого хватит всем?">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://astandrik.com/papers/ru/frank-wolfe-exact-termination.html">
+<meta name="citation_title" content="Exact termination of Frank–Wolfe on polytopes">
+<meta name="citation_author" content="Anton Standrik">
+<meta name="citation_publication_date" content="2026/12/31">
+<meta name="citation_doi" content="10.83249/mfh3-9n35">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://astandrik.com/papers/ru/frank-wolfe-exact-termination.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://astandrik.com/papers/ru/frank-wolfe-exact-termination.html","inLanguage":"ru","name":"Точная остановка метода Франка — Вульфа на многогранниках","description":"Если метод из любой точки рано или поздно находит точный минимум, можно ли заранее назвать число шагов, которого хватит всем?","mainEntity":{"@type":"ScholarlyArticle","@id":"https://doi.org/10.83249/mfh3-9n35","headline":"Exact termination of Frank–Wolfe on polytopes","name":"Exact termination of Frank–Wolfe on polytopes","inLanguage":"en","author":{"@type":"Person","@id":"https://orcid.org/0009-0004-3091-4951","name":"Anton Standrik","url":"https://astandrik.com/"},"datePublished":"2026-12-31","dateModified":"2026-12-31","version":"v1","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.83249/mfh3-9n35"},"url":"https://www.alphaxiv.org/abs/2612.frank-wolfe-exact-termination","genre":"Preprint","isAccessibleForFree":true,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://astandrik.com/papers/frank-wolfe-exact-termination.pdf"},"license":"https://creativecommons.org/licenses/by/4.0/","sameAs":["https://doi.org/10.83249/mfh3-9n35"]}}</script>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MiIgaGVpZ2h0PSI0MiIgdmlld0JveD0iMCAwIDQyIDQyIiBmaWxsPSJub25lIj48ZyBzdHJva2U9IiM2NzQ5ZTgiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNNSAyMSAxMyA3aDE2bDggMTQtOCAxNEgxM1oiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0ibTUgMjEgMjQgMTRWN0w1IDIxWm0zMiAwTDEzIDM1VjdaIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PGcgZmlsbD0iIzY3NDllOCI+PGNpcmNsZSBjeD0iNSIgY3k9IjIxIiByPSI0Ii8+PGNpcmNsZSBjeD0iMTMiIGN5PSI3IiByPSI0Ii8+PGNpcmNsZSBjeD0iMjkiIGN5PSI3IiByPSI0Ii8+PGNpcmNsZSBjeD0iMzciIGN5PSIyMSIgcj0iNCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzUiIHI9IjQiLz48Y2lyY2xlIGN4PSIxMyIgY3k9IjM1IiByPSI0Ii8+PC9nPjwvc3ZnPgo=" type="image/svg+xml">
+<link rel="stylesheet" href="../research.css">
+<script>try{if(localStorage.getItem('as-site-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="../research.js"></script>
+<script defer src="../../metrika.js"></script>
+</head>
+<body>
+<noscript><img hidden src="https://mc.yandex.ru/watch/115169524" alt=""></noscript>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top wrap">
+ <a class="brand" href="../../index.html?lang=ru" aria-label="astandrik"><svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42" fill="none"><g stroke="#6749e8" stroke-width="4" stroke-linecap="round"><path d="M5 21 13 7h16l8 14-8 14H13Z" stroke-width="2.5"/><path d="m5 21 24 14V7L5 21Zm32 0L13 35V7Z" stroke-width="3"/></g><g fill="#6749e8"><circle cx="5" cy="21" r="4"/><circle cx="13" cy="7" r="4"/><circle cx="29" cy="7" r="4"/><circle cx="37" cy="21" r="4"/><circle cx="29" cy="35" r="4"/><circle cx="13" cy="35" r="4"/></g></svg>
+<span>astandrik</span></a>
+ <nav aria-label="Навигация">
+  <a class="profile" href="../../index.html?lang=ru#research">Публикации</a>
+  <a class="lang" lang="en" hreflang="en" href="../frank-wolfe-exact-termination.html" aria-label="Read in English">EN</a>
+  <button id="theme" hidden data-light="Светлая тема" data-dark="Тёмная тема"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18Z"/></svg></button>
+ </nav>
+</header>
+<main class="wrap" id="main"><article>
+  <header class="intro">
+    <div class="kicker"><a href="index.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>Все препринты</a><span>Оптимизация</span></div>
+    <h1>Точная остановка метода <span style="white-space:nowrap">Франка — Вульфа</span> на многогранниках</h1>
+    <p class="original" lang="en">Exact termination of Frank–Wolfe on polytopes</p>
+    <div class="by"><a href="https://orcid.org/0009-0004-3091-4951" rel="author">Антон Стандрик</a><span>Препринт · alphaXiv AI Track</span><span>v1 · <time datetime="2026-12-31">31 декабря 2026 г.</time></span></div>
+  </header>
+  <div class="reading">
+   <div class="text">
+    <p class="lead">Если метод из любой точки рано или поздно находит точный минимум, можно ли заранее назвать число шагов, которого хватит всем?</p>
+    <figure><strong>1389</strong><figcaption>шагов требуется из одной точки внутри тетраэдра. Из другой точки на том же луче хватает шести.</figcaption></figure>
+    <h2>Результат</h2>
+    <p>На многоугольнике для гладкой выпуклой функции с единственным минимумом в вершине такой срок есть. Уже в трёх измерениях он может исчезнуть. На одном фиксированном тетраэдре метод всегда доходит до начала координат, но время поиска не ограничено по всем стартам.</p>
+    <p>Умножим вектор (−2, 1, 3) на 2 в степени −k и возьмём полученную точку за старт. При k = 4 метод приходит в ноль на шестом шаге, при k = 32 на 43-м, при k = 1024 на 1389-м. До попадания на каждом шаге есть ровно одна наилучшая вершина. Чем ближе к ответу взяты эти старты, тем больше шагов требуется для точного попадания.</p>
+    <p>Мы изучаем классический метод с выбором вершины и точным поиском на отрезке. Для положительно определённой квадратичной задачи все траектории достигают оптимума ровно в тех случаях, когда он лежит в вершине или аффинная размерность многогранника не превосходит единицы. Если минимум достигается вне вершин, все конечные времена попадания ограничены одной константой. Часть траекторий при этом может никогда не попасть в минимум.</p>
+    <p>Для сильно выпуклой гладкой функции с минимумом в вершине время ограничено сверху логарифмом обратного начального расстояния с точностью до постоянных. Пример с тетраэдром достигает этого порядка. В приложении есть доказательства в Lean 4, карта их соответствия статье и точная проверка 42 стартов.</p>
+    <p>Антон Стандрик поставил исследовательские вопросы и руководил работой. OpenAI Codex разработал доказательства, код и текст. GPT-6.3 Astra в OpenResearch предложила ряд усилений при закрытой проверке. Внешней научной рецензии специалистами пока не было.</p>
+    <p class="about">Препринт подготовлен с участием ИИ. Полный текст доступен на английском языке.</p>
+    <details id="bibtex"><summary>Как цитировать <span>BibTeX</span></summary>
+     <pre><code>@misc{Standrik2026FWPolytopes,
+  author    = {Standrik, Anton},
+  title     = {Exact termination of {Frank--Wolfe} on polytopes},
+  year      = {2026},
+  month     = dec,
+  publisher = {alphaXiv},
+  note      = {AI Track, preprint, version 1},
+  doi       = {10.83249/mfh3-9n35},
+  url       = {https://www.alphaxiv.org/abs/2612.frank-wolfe-exact-termination}
+}</code></pre>
+     <button id="copy" hidden data-done="Скопировано" data-selected="Текст выделен для копирования" aria-live="polite">Скопировать BibTeX</button>
+    </details>
+   </div>
+   <aside aria-label="Материалы">
+  <div class="actions"><a class="ext primary" target="_blank" rel="noopener noreferrer" href="../frank-wolfe-exact-termination.pdf">Читать PDF<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><a class="ext " target="_blank" rel="noopener noreferrer" href="https://www.alphaxiv.org/abs/2612.frank-wolfe-exact-termination">alphaXiv<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
+  <dl>
+    <dt>DOI препринта</dt><dd><a class="ext doi" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.83249/mfh3-9n35">10.83249/mfh3-9n35<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dd>
+    <dt>Лицензия статьи</dt><dd><a class="ext license" target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dd>
+    <dt>Исходный код</dt><dd><a class="ext source" target="_blank" rel="noopener noreferrer" href="https://github.com/astandrik/frank-wolfe-exact-termination">GitHub<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dd>
+    <dt>Архив кода</dt><dd><a class="ext archive" target="_blank" rel="noopener noreferrer" href="https://zenodo.org/records/25835248">Zenodo<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><span class="archive-id">10.5281/zenodo.25835248</span></dd>
+  </dl>
+
+ </aside>
+  </div>
+ </article>
+ <a class="next" href="frank-wolfe-rectangle-degrees.html"><span>Следующая работа</span><b>Алгебраические степени и время первого попадания в центр прямоугольника методом Франка — Вульфа</b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></main>
+<footer class="wrap"><a href="../../index.html?lang=ru">Антон Стандрик</a><a href="../../index.html?lang=ru#research">Все публикации</a><a class="ext " target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0004-3091-4951">ORCID<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></footer>
+</body>
+</html>
